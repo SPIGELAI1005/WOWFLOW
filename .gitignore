@@ -1,0 +1,27 @@
+# OpenClaw workspace repo ignore
+
+# Local agent/runtime files
+.clawhub/
+skills/
+tmp/
+memory/
+
+# Personal/local config (not meant for repo)
+AGENTS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+USER.md
+
+# Local scratch exports
+file_*.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Node (root-level, just in case)
+node_modules/
+*.log
