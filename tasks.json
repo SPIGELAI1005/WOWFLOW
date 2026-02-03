@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "updatedAt": "2026-02-03T21:39:00.000Z",
+  "tasks": [
+    {
+      "id": "x-001",
+      "title": "X Monetization: Complete identity verification",
+      "status": "NOW",
+      "order": 0,
+      "important": true,
+      "urgent": true,
+      "project": "x-monetization",
+      "tags": ["x", "monetization"],
+      "createdAt": "2026-02-03T21:39:00.000Z",
+      "updatedAt": "2026-02-03T21:39:00.000Z"
+    },
+    {
+      "id": "x-002",
+      "title": "X/Buffer: Fill queue for next 7 days (4 posts/day, Berlin time)",
+      "status": "NOW",
+      "order": 1,
+      "important": true,
+      "urgent": true,
+      "project": "x-monetization",
+      "tags": ["x", "buffer", "content"],
+      "createdAt": "2026-02-03T21:39:00.000Z",
+      "updatedAt": "2026-02-03T21:39:00.000Z"
+    },
+    {
+      "id": "x-003",
+      "title": "X Growth: Reply sprint (20 replies total, AI agents/automation niche)",
+      "status": "NOW",
+      "order": 2,
+      "important": true,
+      "urgent": false,
+      "project": "x-monetization",
+      "tags": ["x", "replies", "growth"],
+      "createdAt": "2026-02-03T21:39:00.000Z",
+      "updatedAt": "2026-02-03T21:39:00.000Z"
+    },
+
+    {
+      "id": "td-001",
+      "title": "Task Dashboard: Add iOS-style Add/Edit Task modal (title, notes, status, urgent/important)",
+      "status": "NOW",
+      "order": 10,
+      "important": true,
+      "urgent": true,
+      "project": "task-dashboard",
+      "tags": ["ui", "crud"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-002",
+      "title": "Task Dashboard: Add quick actions on task card (toggle urgent/important, set due today/tomorrow)",
+      "status": "NOW",
+      "order": 11,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["ui"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-003",
+      "title": "Task Dashboard: Improve drag/drop UX (drop indicator, smoother animation, mobile touch feel)",
+      "status": "NOW",
+      "order": 12,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["dnd", "ux"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+
+    {
+      "id": "td-010",
+      "title": "Task Dashboard: Add due/start date editing (so Gantt becomes useful)",
+      "status": "NEXT",
+      "order": 0,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["dates", "gantt"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-011",
+      "title": "Task Dashboard: Interactive Eisenhower (drag tasks between quadrants)",
+      "status": "NEXT",
+      "order": 1,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["matrix", "dnd"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-012",
+      "title": "Task Dashboard: Add search + filters (project/tag/status, overdue, due soon)",
+      "status": "NEXT",
+      "order": 2,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["search"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-013",
+      "title": "Task Dashboard: Add Done/Archive flow (doneAt + Done view + undo)",
+      "status": "NEXT",
+      "order": 3,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["workflow"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+
+    {
+      "id": "oc-001",
+      "title": "OpenClaw: Document PATH fix for npm/node in VS Code terminals (PowerShell vs CMD)",
+      "status": "NEXT",
+      "order": 10,
+      "important": true,
+      "urgent": false,
+      "project": "openclaw",
+      "tags": ["windows", "devex"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "oc-002",
+      "title": "Automation: Set up reminder engine (cron) + WhatsApp push rules (low-noise)",
+      "status": "NEXT",
+      "order": 11,
+      "important": true,
+      "urgent": false,
+      "project": "openclaw",
+      "tags": ["automation", "reminders"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "oc-003",
+      "title": "OpenClaw: Stabilize Browser Relay workflow (multi-window tabs, avoid 'tab not found' flakiness)",
+      "status": "NEXT",
+      "order": 12,
+      "important": true,
+      "urgent": false,
+      "project": "openclaw",
+      "tags": ["browser", "relay", "devex"],
+      "createdAt": "2026-02-03T21:39:00.000Z",
+      "updatedAt": "2026-02-03T21:39:00.000Z"
+    },
+
+    {
+      "id": "td-020",
+      "title": "Task Dashboard: Vercel deployment plan (choose persistence: Vercel KV/Postgres vs GitHub-backed)",
+      "status": "LATER",
+      "order": 0,
+      "important": true,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["vercel", "storage"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-021",
+      "title": "Task Dashboard: Gantt v2 (timeline scale, today line, drag to resize bars)",
+      "status": "LATER",
+      "order": 1,
+      "important": false,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["gantt", "ui"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+    {
+      "id": "td-022",
+      "title": "Task Dashboard: Command palette (Ctrl+K) for capture/search/actions)",
+      "status": "LATER",
+      "order": 2,
+      "important": false,
+      "urgent": false,
+      "project": "task-dashboard",
+      "tags": ["ux", "search"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    },
+
+    {
+      "id": "voice-001",
+      "title": "Voice: Proper male TTS voice (needs provider + API key)",
+      "status": "LATER",
+      "order": 3,
+      "important": false,
+      "urgent": false,
+      "project": "voice",
+      "tags": ["tts"],
+      "createdAt": "2026-02-03T16:10:00.000Z",
+      "updatedAt": "2026-02-03T16:10:00.000Z"
+    }
+  ]
+}
