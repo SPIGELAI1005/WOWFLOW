@@ -3,8 +3,37 @@ import { readStore, writeStore, normalizeOrders } from "@/lib/store";
 import { seedFromMarkdownIfStoreEmpty, writeTasksToMarkdown } from "@/lib/markdownSync";
 import { TaskStore } from "@/lib/types";
 
+function isGithubMode() {
+  // Option A: Vercel reads tasks from a GitHub raw URL (read-only)
+  // Enable via env on Vercel: TASKS_SOURCE=github
+  // Provide URL via: TASKS_GITHUB_RAW_URL=https://raw.githubusercontent.com/<owner>/<repo>/<branch>/tasks.json
+  return process.env.TASKS_SOURCE === "github";
+}
+
+async function fetchGithubStore(): Promise<TaskStore> {
+  const url = process.env.TASKS_GITHUB_RAW_URL;
+  if (!url) throw new Error("TASKS_GITHUB_RAW_URL is not set");
+
+  const res = await fetch(url, {
+    // Always fetch fresh so your phone sees changes as soon as GitHub updates.
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Failed to fetch tasks from GitHub: ${res.status} ${res.statusText}`);
+
+  const json = (await res.json()) as TaskStore;
+  if (!json || json.version !== 1 || !Array.isArray(json.tasks)) {
+    throw new Error("Invalid TaskStore payload from GitHub");
+  }
+  return json;
+}
+
 export async function GET() {
   try {
+    if (isGithubMode()) {
+      const store = await fetchGithubStore();
+      return NextResponse.json(store);
+    }
+
     const store = readStore();
     const seeded = seedFromMarkdownIfStoreEmpty(store.tasks);
     if (seeded.length && store.tasks.length === 0) {
@@ -24,6 +53,16 @@ export async function GET() {
 }
 
 export async function PUT(req: Request) {
+  if (isGithubMode()) {
+    return NextResponse.json(
+      {
+        error:
+          "Read-only mode: tasks are loaded from GitHub on Vercel. Update tasks by committing to the repo (or switch storage mode).",
+      },
+      { status: 405 }
+    );
+  }
+
   const incoming = (await req.json()) as TaskStore;
   if (!incoming || incoming.version !== 1 || !Array.isArray(incoming.tasks)) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });

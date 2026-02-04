@@ -68,4 +68,20 @@ Vercel serverless filesystem writes are **not persistent**.
 - Read-only dashboards work fine.
 - For write-back on Vercel you’ll want an external store (Vercel KV / Postgres / GitHub API / etc.).
 
+### Option A (recommended for now): GitHub-backed tasks (read-only)
+
+To view tasks on your phone via the deployed app, set these env vars in Vercel:
+
+- `TASKS_SOURCE=github`
+- `TASKS_GITHUB_RAW_URL=https://raw.githubusercontent.com/SPIGELAI1005/OPENCLAW_CO_FE_X/main/tasks.json`
+
+Then redeploy.
+
+How updates appear:
+- You (or I) update `tasks.json` in GitHub (commit/PR)
+- Vercel redeploys
+- The app loads the latest tasks from the raw GitHub URL
+
+> In GitHub mode, `/api/tasks` is read-only. Editing tasks in the UI will be disabled later (Option B = KV/Postgres).
+
 We’ll stay local-first, then pick the right persistence strategy for deployment.
