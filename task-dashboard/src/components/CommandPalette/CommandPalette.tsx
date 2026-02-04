@@ -56,9 +56,10 @@ type ListItem =
   | { type: "separator" }
   | { type: "taskAction"; id: string; label: string; taskId: string };
 
-function filterItems(query: string, items: ListItem[]): ListItem[] {
-  if (!query.trim()) return items;
-  const q = query.trim().toLowerCase();
+function filterItems(query: string | undefined, items: ListItem[]): ListItem[] {
+  const qStr = (query ?? "").trim();
+  if (!qStr) return items;
+  const q = qStr.toLowerCase();
   return items.filter((item) => {
     if (item.type === "separator") return true;
     if (item.type === "task") {

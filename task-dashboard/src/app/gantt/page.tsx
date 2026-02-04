@@ -11,7 +11,6 @@ import { CollapsibleFilter } from "@/components/CollapsibleFilter";
 import { FilterPanelContent } from "@/components/FilterPanelContent";
 import { GanttBar } from "@/components/GanttBar/GanttBar";
 import { GanttRow } from "@/components/GanttRow";
-import { Navbar } from "@/components/Navbar";
 import { TaskSkeleton } from "@/components/ui/TaskSkeleton";
 import { useFilter, useVisibleTasks, useFilterOptions } from "@/context/FilterContext";
 import {
@@ -204,8 +203,7 @@ export default function GanttPage() {
 
   if (!store) {
     return (
-      <div className="container">
-        <Navbar subtitle="Gantt Chart · Loading…" />
+      <>
         <div className="pageWithFilter ganttPageWithFilter">
           <div className="ganttToolbar ganttToolbar--fullWidth">
             <span className="ganttToolbar-zoom">Day</span>
@@ -227,17 +225,12 @@ export default function GanttPage() {
             </CollapsibleFilter>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="container">
-      <Navbar
-        subtitle={
-          saving ? "Gantt Chart · Saving…" : "Gantt Chart · Tasks with start and due dates"
-        }
-      />
+    <>
       <div className="pageWithFilter ganttPageWithFilter">
         <div className="ganttToolbar ganttToolbar--fullWidth">
           {hasActiveFilters && (
@@ -413,6 +406,6 @@ export default function GanttPage() {
           </CollapsibleFilter>
         </div>
       </div>
-    </div>
+    </>
   );
 }

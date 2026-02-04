@@ -14,7 +14,6 @@ import { useDroppable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import { CollapsibleFilter } from "@/components/CollapsibleFilter";
 import { FilterPanelContent } from "@/components/FilterPanelContent";
-import { Navbar } from "@/components/Navbar";
 import { TaskCard, type TaskCardCallbacks } from "@/components/TaskCard";
 import { EmptyColumn } from "@/components/ui/EmptyColumn";
 import { TaskSkeleton } from "@/components/ui/TaskSkeleton";
@@ -245,7 +244,7 @@ export default function MatrixPage() {
 
   if (error) {
     return (
-      <div className="container pageMessage" role="alert">
+      <div className="pageMessage" role="alert">
         Error: {error}
       </div>
     );
@@ -253,11 +252,16 @@ export default function MatrixPage() {
 
   if (!store) {
     return (
-      <div className="container">
-        <Navbar subtitle="Eisenhower Matrix · Loading…" />
+      <div className="matrixPageLayout">
+        <div className="matrixToolbar">
+          <span className="matrixLegend" aria-hidden>
+            <span title="Important">★</span> Important &nbsp;
+            <span title="Urgent">!</span> Urgent
+          </span>
+        </div>
         <div className="pageWithFilter">
-          <main className="pageMain">
-            <div className="matrix2x2" style={{ marginTop: 0 }}>
+          <main className="pageMain matrixPageMain">
+            <div className="matrix2x2">
               {QUADS.map((q) => (
                 <div key={q} className="matrixQuad">
                   <div className="matrixQuadHeader">
@@ -281,30 +285,25 @@ export default function MatrixPage() {
   }
 
   return (
-    <div className="container">
-      <Navbar
-        subtitle={
-          saving ? "Eisenhower Matrix · Saving…" : "Eisenhower Matrix · Important vs Urgent"
-        }
-      />
-      <div className="pageWithFilter">
-        <main className="pageMain">
-          <div className="matrixToolbar">
-            {hasActiveFilters && (
-              <button
-                type="button"
-                className="matrixClearFilters"
-                onClick={resetFilters}
-              >
-                Clear filters
-              </button>
-            )}
-            <span className="matrixLegend" aria-hidden>
-              <span title="Important">★</span> Important &nbsp;
-              <span title="Urgent">!</span> Urgent
-            </span>
-          </div>
+    <div className="matrixPageLayout">
+      <div className="matrixToolbar">
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="matrixClearFilters"
+            onClick={resetFilters}
+          >
+            Clear filters
+          </button>
+        )}
+        <span className="matrixLegend" aria-hidden>
+          <span title="Important">★</span> Important &nbsp;
+          <span title="Urgent">!</span> Urgent
+        </span>
+      </div>
 
+      <div className="pageWithFilter">
+        <main className="pageMain matrixPageMain">
           <DndContext
             sensors={sensors}
             onDragOver={handleDragOver}

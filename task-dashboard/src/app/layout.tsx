@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { FilterProvider } from "@/context/FilterContext";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -30,9 +31,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={dmSans.variable}>
       <body>
-        <FilterProvider>
-        {children}
-      </FilterProvider>
+        <div className="bg-animation" aria-hidden>
+          <div className="bg-layer bg-layer--steam" />
+          <div className="bg-layer bg-layer--coffee" />
+          <div className="bg-layer bg-layer--agent" />
+          <div className="bg-layer bg-layer--pulse" />
+        </div>
+        <div className="app-content">
+          <FilterProvider>
+            <AppShell>{children}</AppShell>
+          </FilterProvider>
+        </div>
       </body>
     </html>
   );

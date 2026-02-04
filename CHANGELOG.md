@@ -6,6 +6,23 @@ All notable changes to the Task Dashboard and OPENCLAW_CO_FE_X repo.
 
 ### Task Dashboard
 
+#### Navigation (header only, no sidebar)
+- **Left sidebar removed**: Menu moved back into the header. AppShell now has Navbar + app-body + app-main + container (no CollapsibleNavSidebar).
+- **Nav links in header**: Kanban List, Eisenhower Matrix, Gantt Chart are in the navbar **between** the search field and the theme/mode button. Active route uses `navbarLinkActive` (accent background/border).
+- **Responsive abbreviations**: At viewport ≤1024px (before hamburger at 768px), nav links show abbreviations: **KL** (Kanban List), **EM** (Eisenhower Matrix), **GC** (Gantt Chart). Full labels in `title` for tooltips.
+- **Single-row header**: Header uses `flex-wrap: nowrap` so it never wraps to two rows; brand can truncate with ellipsis, search has `min-width: 0` to shrink, theme button and nav stay visible. “Source of truth” line is under the Kanban board on the home page.
+
+#### Filter section alignment
+- **Same level as content**: Filter panel and main content (Kanban columns, matrix quadrants, Gantt) align at the top on all pages. Container has no top padding; `app-main` padding-top sets the row; `pageWithFilter` uses `align-items: flex-start` so the filter does not stretch taller than content.
+- **Kanban**: Removed `margin-top` from `.boardCarousel` (and responsive overrides) so board and filter share the same top line.
+- **Matrix**: Toolbar (Clear filters, ★/! legend) is **above** a single row containing the 2×2 quadrants and the filter, so the filter aligns with the quadrant sections (`.matrixPageLayout` → toolbar, then `pageWithFilter` with matrix + filter).
+- **Gantt**: Filter and chart row use `align-items: flex-start` so filter height matches content.
+
+#### Scrollbars
+- **Theme-aware scrollbars**: Global scrollbar styling matches selected mode (light/dark/auto). CSS variables: `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover`, `--scrollbar-thumb-active` (accent when dragging). Set in `:root`, `html[data-theme="light"]`, and dark theme.
+- **Webkit**: `*::-webkit-scrollbar` (10px), rounded track/thumb, padding via transparent border; hover/active use variables. Corner and `prefers-reduced-motion` (8px) supported.
+- **Firefox**: `scrollbar-width: thin` and `scrollbar-color` on `html`. Command palette, `.grid4`, `.matrixGrid` use the same variables.
+
 #### Command palette & navbar search
 - **Command palette as dropdown**: Replaced full-screen modal with a dropdown panel that opens below the navbar search field. No overlay/backdrop; panel only.
 - **Search in navbar**: “Search or run a command…” is an input in the header, placed to the **left** of the “Kanban List” link. Same row as nav links.

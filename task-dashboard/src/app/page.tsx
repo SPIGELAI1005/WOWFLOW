@@ -19,7 +19,6 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { CollapsibleFilter } from "@/components/CollapsibleFilter";
 import { FilterPanelContent } from "@/components/FilterPanelContent";
-import { Navbar } from "@/components/Navbar";
 import { TaskCard, type TaskCardCallbacks } from "@/components/TaskCard";
 import { EmptyColumn } from "@/components/ui/EmptyColumn";
 import { NewTaskForm, type NewTaskPayload } from "@/components/ui/NewTaskForm";
@@ -247,12 +246,11 @@ export default function HomePage() {
   }
 
   if (!store) {
-    return (
-      <div className="container">
-        <Navbar subtitle="Kanban List · Loading…" />
-        <div className="pageWithFilter">
+  return (
+    <>
+      <div className="pageWithFilter">
           <main className="pageMain">
-        <div className="grid4" style={{ marginTop: "var(--space-5)" }}>
+        <div className="grid4">
           <div className="card">
             <div className="cardHeader">
               <div className="cardTitle">Loading</div>
@@ -270,7 +268,7 @@ export default function HomePage() {
             <FilterPanelContent totalCount={0} visibleCount={0} projects={[]} tags={[]} />
           </CollapsibleFilter>
         </div>
-      </div>
+    </>
     );
   }
 
@@ -365,35 +363,23 @@ export default function HomePage() {
     );
 
   return (
-    <div className="container">
-      <Navbar
-        subtitle={
-          saving
-            ? "Kanban List · Saving…"
-            : enableDrag
-              ? "Kanban List · Drag to reorder"
-              : "Kanban List · Filters active"
-        }
-      />
+    <div className="pageWithFilter">
+      <main className="pageMain">
+        {boardContent}
 
-      <div className="pageWithFilter">
-        <main className="pageMain">
-          {boardContent}
-
-          <p className="small" style={{ marginTop: "var(--space-4)" }}>
-            Source of truth is <code style={{ fontFamily: "var(--mono)" }}>tasks.json</code>, and we keep{" "}
-            <code style={{ fontFamily: "var(--mono)" }}>TASKS.md</code> in sync.
-          </p>
-        </main>
-        <CollapsibleFilter label="Filter">
-          <FilterPanelContent
-            totalCount={tasks.length}
-            visibleCount={visibleTasks.length}
-            projects={projects}
-            tags={tags}
-          />
-        </CollapsibleFilter>
-      </div>
+        <p className="small" style={{ marginTop: "var(--space-4)" }}>
+          Source of truth is <code style={{ fontFamily: "var(--mono)" }}>tasks.json</code>, and we keep{" "}
+          <code style={{ fontFamily: "var(--mono)" }}>TASKS.md</code> in sync.
+        </p>
+      </main>
+      <CollapsibleFilter label="Filter">
+        <FilterPanelContent
+          totalCount={tasks.length}
+          visibleCount={visibleTasks.length}
+          projects={projects}
+          tags={tags}
+        />
+      </CollapsibleFilter>
     </div>
   );
 }
