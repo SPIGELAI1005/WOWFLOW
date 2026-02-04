@@ -26,6 +26,16 @@ npm run dev
 
 Open http://localhost:3000
 
+## Deploying on Vercel (fix 404 NOT_FOUND)
+
+The Next.js app lives in **`task-dashboard/`**, not the repo root. You must set the **Root Directory** in Vercel:
+
+1. Vercel Dashboard → your project → **Settings** → **General**.
+2. Under **Root Directory**, click **Edit**, enter **`task-dashboard`**, then **Save**.
+3. Redeploy (Deployments → … on latest → **Redeploy**).
+
+If Root Directory is left blank, Vercel builds from the repo root (no Next.js app there) and every request returns **404 NOT_FOUND**.
+
 ## Notes about Vercel
 
 Vercel serverless filesystem writes are **not persistent**.
