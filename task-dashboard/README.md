@@ -45,7 +45,16 @@ The Next.js app lives in **`task-dashboard/`**, not the repo root. Vercel must u
 3. Click **Redeploy**.
 4. Check **Clear build cache and redeploy**, then confirm.
 
-### Step 3: If you still get 404
+### Step 3: Clear Output Directory (fix “No Output Directory named public”)
+
+If the build succeeds but you see **Error: No Output Directory named "public" found**:
+
+1. Go to **Settings** → **Build & Development** (or **General**).
+2. Find **Output Directory** (or **Build Output Directory**).
+3. **Leave it empty** or clear any value (e.g. `public`). Next.js uses `.next` automatically; do not set Output Directory for this project.
+4. Save and redeploy.
+
+### Step 4: If you still get 404
 
 - **Check the build**: Open the latest deployment → **Building** / **Build Logs**. The build must finish with “Build Completed”. If it failed (e.g. missing `package.json`), Root Directory is not applied or is wrong.
 - **Re-create the project**: Delete the Vercel project and **Import** the repo again. When asked for “Root Directory” or “Project directory”, choose **`task-dashboard`** so the app is detected correctly from the start.
