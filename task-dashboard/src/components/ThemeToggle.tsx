@@ -34,8 +34,15 @@ export function ThemeToggle() {
   const label = theme === "system" ? "Auto" : theme === "light" ? "Light" : "Dark";
 
   return (
-    <button className="tab" type="button" onClick={cycle} title="Toggle theme">
-      Theme: {label}
+    <button
+      className="navbarThemeBtn"
+      type="button"
+      onClick={cycle}
+      title="Toggle theme (Auto, Light, Dark)"
+      aria-label={`Theme: ${label}. Click to cycle.`}
+    >
+      <span className="navbarThemeIcon" aria-hidden>◐</span>
+      {label}
     </button>
   );
 }

@@ -40,10 +40,25 @@ export function ProjectFilter({
 
   const disabled = Boolean(disabledReason);
 
+  function toTitle(s: string): string {
+    return s
+      .split(/[-_\s]+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(" ");
+  }
+
   return (
-    <div className="tabs" style={{ gap: 6 }} title={disabledReason}>
+    <div
+      className="tabs"
+      style={{ gap: 6 }}
+      title={disabledReason}
+      role="radiogroup"
+      aria-label="Project filter"
+    >
       <button
         type="button"
+        role="radio"
+        aria-checked={value === "ALL"}
         className={`chip ${value === "ALL" ? "chipActive" : ""}`}
         onClick={() => onChange("ALL")}
       >
@@ -55,6 +70,8 @@ export function ProjectFilter({
           <button
             key={p}
             type="button"
+            role="radio"
+            aria-checked={value === p}
             className={`chip ${value === p ? "chipActive" : ""}`}
             onClick={() => onChange(p)}
             disabled={disabled}
@@ -64,7 +81,7 @@ export function ProjectFilter({
               "--chip-hue": hue,
             }}
           >
-            {p}
+            {toTitle(p)}
           </button>
         );
       })}

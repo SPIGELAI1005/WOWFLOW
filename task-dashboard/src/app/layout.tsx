@@ -1,9 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans } from "next/font/google";
+import { FilterProvider } from "@/context/FilterContext";
 import "./globals.css";
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "COFE Task Dashboard",
-  description: "Tasks board + Eisenhower matrix + (optional) Gantt",
+  title: "CO:FE(X) // Task Dashboard",
+  description: "Tasks board + Eisenhower matrix + Gantt chart",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -12,8 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={dmSans.variable}>
+      <body>
+        <FilterProvider>
+        {children}
+      </FilterProvider>
+      </body>
     </html>
   );
 }

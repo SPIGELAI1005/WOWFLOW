@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-02-03T21:39:00.000Z",
+  "updatedAt": "2026-02-03T23:55:16.548Z",
   "tasks": [
     {
       "id": "x-001",
@@ -10,9 +10,13 @@
       "important": true,
       "urgent": true,
       "project": "x-monetization",
-      "tags": ["x", "monetization"],
+      "tags": [
+        "x",
+        "monetization"
+      ],
       "createdAt": "2026-02-03T21:39:00.000Z",
-      "updatedAt": "2026-02-03T21:39:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-09T22:59:59.999Z"
     },
     {
       "id": "x-002",
@@ -22,9 +26,14 @@
       "important": true,
       "urgent": true,
       "project": "x-monetization",
-      "tags": ["x", "buffer", "content"],
+      "tags": [
+        "x",
+        "buffer",
+        "content"
+      ],
       "createdAt": "2026-02-03T21:39:00.000Z",
-      "updatedAt": "2026-02-03T21:39:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
     {
       "id": "x-003",
@@ -34,48 +43,62 @@
       "important": true,
       "urgent": false,
       "project": "x-monetization",
-      "tags": ["x", "replies", "growth"],
+      "tags": [
+        "x",
+        "replies",
+        "growth"
+      ],
       "createdAt": "2026-02-03T21:39:00.000Z",
-      "updatedAt": "2026-02-03T21:39:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
-
     {
       "id": "td-001",
       "title": "Task Dashboard: Add iOS-style Add/Edit Task modal (title, notes, status, urgent/important)",
       "status": "NOW",
-      "order": 10,
+      "order": 3,
       "important": true,
       "urgent": true,
       "project": "task-dashboard",
-      "tags": ["ui", "crud"],
+      "tags": [
+        "ui",
+        "crud"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-19T22:59:59.999Z"
     },
     {
       "id": "td-002",
       "title": "Task Dashboard: Add quick actions on task card (toggle urgent/important, set due today/tomorrow)",
       "status": "NOW",
-      "order": 11,
+      "order": 4,
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["ui"],
+      "tags": [
+        "ui"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
     {
       "id": "td-003",
       "title": "Task Dashboard: Improve drag/drop UX (drop indicator, smoother animation, mobile touch feel)",
       "status": "NOW",
-      "order": 12,
+      "order": 5,
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["dnd", "ux"],
+      "tags": [
+        "dnd",
+        "ux"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-17T22:59:59.999Z"
     },
-
     {
       "id": "td-010",
       "title": "Task Dashboard: Add due/start date editing (so Gantt becomes useful)",
@@ -84,9 +107,13 @@
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["dates", "gantt"],
+      "tags": [
+        "dates",
+        "gantt"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
     {
       "id": "td-011",
@@ -96,9 +123,13 @@
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["matrix", "dnd"],
+      "tags": [
+        "matrix",
+        "dnd"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
     {
       "id": "td-012",
@@ -108,9 +139,12 @@
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["search"],
+      "tags": [
+        "search"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z",
+      "dueAt": "2026-02-11T22:59:59.999Z"
     },
     {
       "id": "td-013",
@@ -120,48 +154,58 @@
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["workflow"],
+      "tags": [
+        "workflow"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
-
     {
       "id": "oc-001",
       "title": "OpenClaw: Document PATH fix for npm/node in VS Code terminals (PowerShell vs CMD)",
       "status": "NEXT",
-      "order": 10,
+      "order": 4,
       "important": true,
       "urgent": false,
       "project": "openclaw",
-      "tags": ["windows", "devex"],
+      "tags": [
+        "windows",
+        "devex"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
     {
       "id": "oc-002",
       "title": "Automation: Set up reminder engine (cron) + WhatsApp push rules (low-noise)",
       "status": "NEXT",
-      "order": 11,
+      "order": 5,
       "important": true,
       "urgent": false,
       "project": "openclaw",
-      "tags": ["automation", "reminders"],
+      "tags": [
+        "automation",
+        "reminders"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
     {
       "id": "oc-003",
       "title": "OpenClaw: Stabilize Browser Relay workflow (multi-window tabs, avoid 'tab not found' flakiness)",
       "status": "NEXT",
-      "order": 12,
+      "order": 6,
       "important": true,
       "urgent": false,
       "project": "openclaw",
-      "tags": ["browser", "relay", "devex"],
+      "tags": [
+        "browser",
+        "relay",
+        "devex"
+      ],
       "createdAt": "2026-02-03T21:39:00.000Z",
-      "updatedAt": "2026-02-03T21:39:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
-
     {
       "id": "td-020",
       "title": "Task Dashboard: Vercel deployment plan (choose persistence: Vercel KV/Postgres vs GitHub-backed)",
@@ -170,9 +214,12 @@
       "important": true,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["vercel", "storage"],
+      "tags": [
+        "vercel",
+        "storage"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
     {
       "id": "td-021",
@@ -182,9 +229,12 @@
       "important": false,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["gantt", "ui"],
+      "tags": [
+        "gantt",
+        "ui"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
     {
       "id": "td-022",
@@ -194,11 +244,13 @@
       "important": false,
       "urgent": false,
       "project": "task-dashboard",
-      "tags": ["ux", "search"],
+      "tags": [
+        "ux",
+        "search"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     },
-
     {
       "id": "voice-001",
       "title": "Voice: Proper male TTS voice (needs provider + API key)",
@@ -207,9 +259,11 @@
       "important": false,
       "urgent": false,
       "project": "voice",
-      "tags": ["tts"],
+      "tags": [
+        "tts"
+      ],
       "createdAt": "2026-02-03T16:10:00.000Z",
-      "updatedAt": "2026-02-03T16:10:00.000Z"
+      "updatedAt": "2026-02-03T23:55:16.548Z"
     }
   ]
 }

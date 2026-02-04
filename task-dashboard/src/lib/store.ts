@@ -30,6 +30,7 @@ export function writeStore(store: TaskStore) {
 export function normalizeOrders(tasks: Task[]): Task[] {
   // Ensure deterministic order per status
   const byStatus: Record<TaskStatus, Task[]> = {
+    BACKLOG: [],
     INBOX: [],
     NOW: [],
     NEXT: [],

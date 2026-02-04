@@ -1,26 +1,71 @@
+/* ==========================================================================
+   Design system: semantic tokens + liquid glass
+   ========================================================================== */
+
 :root {
-  --bg: #f2f2f7;
-  --card: rgba(255, 255, 255, 0.72);
+  /* ---- Primitives (light) ---- */
+  --bg: #f0f1f4;
+  --card: rgba(255, 255, 255, 0.78);
   --cardSolid: #ffffff;
-  --text: #111111;
-  --muted: rgba(60, 60, 67, 0.6);
-  --border: rgba(60, 60, 67, 0.16);
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
-  --radius: 18px;
-
-  /* Pulled from your logo's vibe (bright iOS-ish cyan) */
-  --accent: #00aef0;
-  --accentRgb: 0, 174, 240;
-
+  --text: #0d0d0f;
+  --muted: rgba(60, 60, 67, 0.65);
+  --border: rgba(60, 60, 67, 0.18);
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  --shadowSm: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --radius: 16px;
+  --radiusSm: 12px;
+  --radiusXs: 8px;
+  --accent: #0096d6;
+  --accentRgb: 0, 150, 214;
   --green: #34c759;
   --orange: #ff9f0a;
   --red: #ff3b30;
-
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+  --sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- Semantic tokens ---- */
+  --surface-bg: var(--bg);
+  --surface-glass: var(--card);
+  --surface-glass-solid: var(--cardSolid);
+  --border-subtle: var(--border);
+  --border-strong: rgba(60, 60, 67, 0.28);
+  --shadow-card: var(--shadow);
+  --shadow-elevated: var(--shadowSm);
+  --text-primary: var(--text);
+  --text-muted: var(--muted);
+  --focus-ring: 0 0 0 2px var(--surface-bg), 0 0 0 4px var(--accent);
+  --state-hover: rgba(var(--accentRgb), 0.08);
+  --state-active: rgba(var(--accentRgb), 0.14);
+  --state-dragging: rgba(var(--accentRgb), 0.06);
+  --semantic-success: var(--green);
+  --semantic-warn: var(--orange);
+  --semantic-danger: var(--red);
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---- Typography scale ---- */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 17px;
+  --text-2xl: 20px;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.03em;
 }
 
-/* Default: follow system unless overridden by html[data-theme] */
+/* Dark: system preference */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000;
@@ -32,6 +77,7 @@
     --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
     --accent: #00aef0;
     --accentRgb: 0, 174, 240;
+    --border-strong: rgba(235, 235, 245, 0.28);
   }
 }
 
@@ -48,7 +94,12 @@ html[data-theme="dark"] {
   --muted: rgba(235, 235, 245, 0.62);
   --border: rgba(235, 235, 245, 0.16);
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --border-strong: rgba(235, 235, 245, 0.28);
 }
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 html,
 body {
@@ -57,38 +108,14 @@ body {
 }
 
 body {
-  color: var(--text);
-  background: var(--bg);
+  color: var(--text-primary);
+  background: var(--surface-bg);
   font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   position: relative;
-}
-
-/* Liquid-glass background orbs */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: -200px;
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(40px) saturate(140%);
-  opacity: 0.75;
-}
-
-body::before {
-  background:
-    radial-gradient(600px 500px at 20% 10%, rgba(var(--accentRgb), 0.35), transparent 60%),
-    radial-gradient(700px 600px at 80% 0%, rgba(255, 59, 48, 0.22), transparent 60%),
-    radial-gradient(700px 700px at 60% 90%, rgba(52, 199, 89, 0.18), transparent 60%);
-}
-
-body::after {
-  background:
-    radial-gradient(900px 700px at 20% 90%, rgba(255, 159, 10, 0.14), transparent 65%),
-    radial-gradient(850px 700px at 90% 60%, rgba(var(--accentRgb), 0.18), transparent 60%);
-  opacity: 0.55;
 }
 
 * {
@@ -102,30 +129,670 @@ a {
   text-decoration: none;
 }
 
-/* iOS-style components */
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px;
+/* Focus: visible outline for keyboard users only */
+:focus {
+  outline: none;
 }
 
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.70),
-      rgba(255, 255, 255, 0.45)
-    );
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Liquid-glass background (unchanged concept, cleaner)
+   ========================================================================== */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -200px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px) saturate(140%);
+  opacity: 0.7;
+}
+
+body::before {
+  background:
+    radial-gradient(600px 500px at 20% 10%, rgba(var(--accentRgb), 0.32), transparent 60%),
+    radial-gradient(700px 600px at 80% 0%, rgba(255, 59, 48, 0.18), transparent 60%),
+    radial-gradient(700px 700px at 60% 90%, rgba(52, 199, 89, 0.14), transparent 60%);
+}
+
+body::after {
+  background:
+    radial-gradient(900px 700px at 20% 90%, rgba(255, 159, 10, 0.12), transparent 65%),
+    radial-gradient(850px 700px at 90% 60%, rgba(var(--accentRgb), 0.14), transparent 60%);
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   Layout: container, page messages
+   ========================================================================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  width: 100%;
+  padding-left: max(var(--space-4), env(safe-area-inset-left));
+  padding-right: max(var(--space-4), env(safe-area-inset-right));
+  padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+}
+
+/* Page with right-side collapsible filter (Board) */
+.pageWithFilter {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-top: var(--space-5);
+  width: 100%;
+}
+.pageMain {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Collapsible filter panel (right side) – same vertical level as carousel / main content */
+.filterPanel {
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  margin-top: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-elevated);
   overflow: hidden;
+  transition: width 0.2s ease, min-width 0.2s ease;
+}
+.filterPanelOpen {
+  width: 260px;
+  min-width: 260px;
+}
+.filterPanelClosed {
+  width: 44px;
+  min-width: 44px;
+}
+.filterPanelToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 44px;
+  min-width: 44px;
+  padding: var(--space-3) var(--space-2);
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.filterPanelToggle:hover {
+  background: var(--state-active);
+}
+.filterPanelToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.filterPanelToggleLabel {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+.filterPanelToggleIcon {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.filterPanelContent {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.filterPanelClosed .filterPanelContent {
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.filterPanelOpen .filterPanelContent {
+  opacity: 1;
+  width: 100%;
+}
+.filterPanelInner {
+  padding: var(--space-4);
+  min-width: 200px;
+}
+.filterPanelTitle {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-tight);
+  text-transform: capitalize;
+  letter-spacing: var(--tracking-tight);
+}
+.filterPanelInner .tabs {
+  flex-direction: column;
+  align-items: stretch;
+}
+.filterPanelInner .chip {
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Filter panel content (search, chips, saved views, sort) */
+.filterPanelContentArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.filterPanelSearch {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+}
+.filterPanelSearch::placeholder {
+  color: var(--text-muted);
+}
+.filterPanelSearch:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+.filterPanelCount {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin: 0;
+}
+.filterPanelSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.filterPanelLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.filterPanelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.filterPanelChips .chip {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+}
+.filterPanelSort {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.filterPanelSavedWrap {
+  position: relative;
+}
+.filterPanelSavedBtn {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+.filterPanelSavedBtn:hover {
+  background: var(--state-hover);
+}
+.filterPanelBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+}
+.filterPanelDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  box-shadow: var(--shadow-card);
+  z-index: 15;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.filterPanelDropdownItem {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.filterPanelDropdownItem:hover {
+  background: var(--state-hover);
+}
+.filterPanelDropdownItemAction {
+  font-weight: 600;
+  color: var(--accent);
+}
+.filterPanelDropdownItemRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.filterPanelDropdownItemRow .filterPanelDropdownItem {
+  flex: 1;
+}
+.filterPanelDropdownItemDelete {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+}
+.filterPanelDropdownItemDelete:hover {
+  background: var(--state-hover);
+  color: var(--semantic-danger);
+}
+.filterPanelReset {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.filterPanelReset:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.filterPanelSaveModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 16;
+  padding: var(--space-4);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  min-width: 260px;
+}
+.filterPanelSaveInput {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+}
+.filterPanelSaveActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.filterPanelSaveActions button {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.filterPanelSaveActions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .pageWithFilter {
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  .filterPanel {
+    width: 100% !important;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .filterPanelClosed {
+    width: 100%;
+    min-width: 0;
+  }
+  .filterPanelClosed .filterPanelContent {
+    width: 0;
+    min-width: 0;
+  }
+  .filterPanelToggle {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    min-height: 48px;
+  }
+  .filterPanelToggleLabel {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .filterPanelInner .chip {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+  }
+}
+
+/* Filter bar (search + filters + saved views + count) */
+.filterBar {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.filterBarRow1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.filterBarSearch {
+  flex: 1;
+  min-width: 160px;
+  max-width: 320px;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease;
+}
+.filterBarSearch::placeholder {
+  color: var(--text-muted);
+}
+.filterBarSearch:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+.filterBarSavedWrap {
+  position: relative;
+}
+.filterBarSavedBtn {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.filterBarSavedBtn:hover {
+  background: var(--state-hover);
+}
+.filterBarBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+}
+.filterBarDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: var(--space-1);
+  min-width: 180px;
+  padding: var(--space-1);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  box-shadow: var(--shadow-card);
+  z-index: 15;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.filterBarDropdownItem {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.filterBarDropdownItem:hover {
+  background: var(--state-hover);
+}
+.filterBarDropdownItemAction {
+  font-weight: 600;
+  color: var(--accent);
+}
+.filterBarDropdownItemRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.filterBarDropdownItemRow .filterBarDropdownItem {
+  flex: 1;
+}
+.filterBarDropdownItemDelete {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+.filterBarDropdownItemDelete:hover {
+  background: var(--state-hover);
+  color: var(--semantic-danger);
+}
+.filterBarCount {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-left: auto;
+}
+.filterBarReset {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.filterBarReset:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.filterBarRow2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.filterBarGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.filterBarLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.filterBarChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.filterBarChips .chip {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+}
+.filterBarSort {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.filterBarSaveModal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 16;
+  padding: var(--space-4);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  min-width: 260px;
+}
+.filterBarSaveInput {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+}
+.filterBarSaveActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.filterBarSaveActions button {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.filterBarSaveActions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pageMessage {
+  padding: var(--space-6) var(--space-4) !important;
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+}
+
+.pageEmpty {
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+.pageEmpty .kbd {
+  margin: 0 var(--space-1);
+}
+
+/* ==========================================================================
+   Navbar (floating, frozen glass)
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: visible;
 }
 
 .navbar::before {
@@ -134,79 +801,548 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(600px 120px at 20% 0%, rgba(var(--accentRgb), 0.20), transparent 60%),
-    radial-gradient(500px 120px at 80% 0%, rgba(255, 255, 255, 0.35), transparent 60%);
-  opacity: 0.8;
+    radial-gradient(480px 100px at 12% 0%, rgba(var(--accentRgb), 0.08), transparent 55%),
+    radial-gradient(400px 100px at 88% 0%, rgba(255, 255, 255, 0.4), transparent 50%);
+  opacity: 0.9;
 }
 
+html[data-theme="dark"] .navbar {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(20, 22, 28, 0.7);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .navbar::before {
+  opacity: 0.5;
+}
 @media (prefers-color-scheme: dark) {
   .navbar {
-    background: linear-gradient(180deg, rgba(28, 28, 30, 0.75), rgba(28, 28, 30, 0.45));
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(20, 22, 28, 0.7);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  .navbar::before {
+    opacity: 0.5;
   }
 }
 
-.navbarRow {
+/* Spacer so content doesn't sit under fixed navbar */
+.container > .navbar + * {
+  margin-top: 72px;
+}
+
+.navbarInner {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.brand {
+.navbarSearchWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbarSearchInput {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 330px;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.navbarSearchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.navbarSearchInput:hover {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.navbarSearchInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(var(--accentRgb), 0.08);
+  box-shadow: 0 0 0 3px rgba(var(--accentRgb), 0.2);
+}
+
+html[data-theme="dark"] .navbarSearchInput {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+html[data-theme="dark"] .navbarSearchInput:hover {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+html[data-theme="dark"] .navbarSearchInput:focus {
+  border-color: var(--accent);
+  background: rgba(var(--accentRgb), 0.15);
+  box-shadow: 0 0 0 3px rgba(var(--accentRgb), 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  .navbarSearchInput {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  .navbarSearchInput:hover {
+    background: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .navbarSearchInput:focus {
+    border-color: var(--accent);
+    background: rgba(var(--accentRgb), 0.15);
+    box-shadow: 0 0 0 3px rgba(var(--accentRgb), 0.25);
+  }
+}
+
+.navbarBrand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 240px;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.logo {
+.navbarLogo {
   width: 40px;
   height: 40px;
-  border-radius: 14px;
-  background: var(--cardSolid);
-  border: 1px solid var(--border);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-elevated);
   object-fit: cover;
+  flex-shrink: 0;
 }
 
-.title {
-  font-size: 16px;
+.navbarTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.navbarAppName {
+  font-size: var(--text-xl);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
 }
 
-.subtitle {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--muted);
+.navbarSubtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--leading-snug);
 }
+
+.navbarNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.navbarLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-base);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--state-hover);
+  color: var(--text-primary);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.navbarLink:hover {
+  background: var(--state-active);
+}
+
+.navbarLinkActive {
+  border-color: rgba(var(--accentRgb), 0.4);
+  background: rgba(var(--accentRgb), 0.12);
+  color: var(--accent);
+}
+
+.navbarLinkActive:hover {
+  background: rgba(var(--accentRgb), 0.18);
+}
+
+html[data-theme="dark"] .navbarLink {
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"] .navbarLink:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .navbarLinkActive {
+  border-color: rgba(var(--accentRgb), 0.5);
+  background: rgba(var(--accentRgb), 0.18);
+  color: #5ec8f7;
+}
+html[data-theme="dark"] .navbarLinkActive:hover {
+  background: rgba(var(--accentRgb), 0.24);
+}
+@media (prefers-color-scheme: dark) {
+  .navbarLink {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .navbarLink:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .navbarLinkActive {
+    border-color: rgba(var(--accentRgb), 0.5);
+    background: rgba(var(--accentRgb), 0.18);
+    color: #5ec8f7;
+  }
+  .navbarLinkActive:hover {
+    background: rgba(var(--accentRgb), 0.24);
+  }
+}
+
+.navbarSeparator {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 var(--space-1);
+  flex-shrink: 0;
+}
+
+.navbarThemeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.navbarThemeBtn:hover {
+  background: var(--state-active);
+}
+
+html[data-theme="dark"] .navbarThemeBtn {
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"] .navbarThemeBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  .navbarThemeBtn {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .navbarThemeBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.navbarThemeIcon {
+  font-size: var(--text-md);
+  opacity: 0.85;
+}
+
+.navbarExtra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Command palette (dropdown below navbar search, floats in front)
+   ========================================================================== */
+
+.commandPaletteDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--space-1);
+  z-index: 9999;
+  min-width: 280px;
+  max-width: 420px;
+  isolation: isolate;
+}
+
+.commandPalette {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 10px 28px -4px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .commandPalette {
+  background: rgba(28, 30, 36, 0.88);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    0 10px 28px -4px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  .commandPalette {
+    background: rgba(28, 30, 36, 0.88);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.2),
+      0 10px 28px -4px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+
+.commandPaletteHeader {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="dark"] .commandPaletteHeader {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .commandPaletteHeader {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.commandPaletteLabel {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.commandPaletteInput {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+}
+
+.commandPaletteInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+
+.commandPaletteBack {
+  display: block;
+  font: inherit;
+  font-size: var(--text-xs);
+  padding: var(--space-1) 0;
+  margin-bottom: var(--space-1);
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.commandPaletteBack:hover {
+  color: var(--text-primary);
+}
+
+.commandPaletteList {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-1);
+  overscroll-behavior: contain;
+}
+
+.commandPaletteList::-webkit-scrollbar {
+  width: 8px;
+}
+.commandPaletteList::-webkit-scrollbar-track {
+  background: transparent;
+}
+.commandPaletteList::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+}
+.commandPaletteList::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .commandPaletteList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+html[data-theme="dark"] .commandPaletteList::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  .commandPaletteList::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .commandPaletteList::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.commandPaletteEmpty {
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.commandPaletteItem {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radiusSm);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.commandPaletteItem:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.commandPaletteItem--selected {
+  background: rgba(var(--accentRgb), 0.14);
+  color: var(--accent);
+}
+
+.commandPaletteItem--selected:hover {
+  background: rgba(var(--accentRgb), 0.2);
+}
+
+html[data-theme="dark"] .commandPaletteItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .commandPaletteItem--selected {
+  background: rgba(var(--accentRgb), 0.22);
+}
+html[data-theme="dark"] .commandPaletteItem--selected:hover {
+  background: rgba(var(--accentRgb), 0.3);
+}
+@media (prefers-color-scheme: dark) {
+  .commandPaletteItem:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .commandPaletteItem--selected {
+    background: rgba(var(--accentRgb), 0.22);
+  }
+  .commandPaletteItem--selected:hover {
+    background: rgba(var(--accentRgb), 0.3);
+  }
+}
+
+.commandPaletteTask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.commandPaletteTaskTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commandPaletteTaskId {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.commandPaletteFooter {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .commandPaletteFooter {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .commandPaletteFooter {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.commandPaletteFooter kbd {
+  padding: 2px 6px;
+  border-radius: var(--radiusXs);
+  background: var(--state-hover);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ==========================================================================
+   Tabs / Chips (filter, theme)
+   ========================================================================== */
 
 .tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .tab {
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: var(--text-base);
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
 }
 
-/* Project filter chips (colored) */
+.tabActive {
+  border-color: rgba(var(--accentRgb), 0.55);
+  background: rgba(var(--accentRgb), 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tab {
+    background: rgba(28, 28, 30, 0.5);
+  }
+}
+
 .chip {
   --chip-hue: 200;
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: var(--text-base);
+  padding: var(--space-2) var(--space-3);
   border-radius: 999px;
-  border: 1px solid hsla(var(--chip-hue), 92%, 52%, 0.30);
+  border: 1px solid hsla(var(--chip-hue), 92%, 52%, 0.3);
   background: hsla(var(--chip-hue), 92%, 60%, 0.16);
   color: rgba(0, 0, 0, 0.78);
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -214,7 +1350,6 @@ a {
     color: rgba(255, 255, 255, 0.82);
     background: hsla(var(--chip-hue), 92%, 60%, 0.18);
     border-color: hsla(var(--chip-hue), 92%, 60%, 0.34);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -223,106 +1358,523 @@ a {
   background: hsla(var(--chip-hue), 92%, 60%, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  .tab {
-    background: rgba(28, 28, 30, 0.4);
+/* ==========================================================================
+   Board / Matrix: grids and columns
+   ========================================================================== */
+
+/* Board carousel: one column enlarged, others collapsed */
+.boardCarousel {
+  display: flex;
+  gap: var(--space-3);
+  align-items: stretch;
+  margin-top: var(--space-5);
+  min-height: 420px;
+  overflow: hidden;
+}
+.boardCarouselSlide {
+  flex: 0 0 72px;
+  min-width: 72px;
+  max-width: 72px;
+  transition: flex 0.35s ease, min-width 0.35s ease, max-width 0.35s ease;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.boardCarouselSlide:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.boardCarouselSlideActive {
+  flex: 1 1 55%;
+  min-width: 280px;
+  max-width: 100%;
+  cursor: default;
+}
+@media (max-width: 1024px) {
+  .boardCarouselSlideActive {
+    min-width: 260px;
+  }
+  .boardCarousel {
+    min-height: 380px;
   }
 }
-
-.tabActive {
-  border-color: rgba(var(--accentRgb), 0.55);
-  background: rgba(var(--accentRgb), 0.16);
+.boardCarouselSlide:not(.boardCarouselSlideActive) .card {
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .cardHeader {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-3);
+  gap: var(--space-2);
+  min-height: 0;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .cardTitle {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  line-height: 1.2;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .cardHeader .pill {
+  flex-shrink: 0;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .cardBody {
+  display: none;
+}
+/* Identifier bubbles when column is collapsed (one per task, stacked) */
+.boardCarouselSlideActive .cardBubbles {
+  display: none;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .cardBubbles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  overflow: hidden;
+  min-height: 0;
+}
+.taskIdBubble {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 var(--space-2);
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  background: var(--state-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.boardCarouselSlide:not(.boardCarouselSlideActive) .taskIdBubble {
+  width: 100%;
+  max-width: 56px;
+}
+/* Identifier bubble on each task card (expanded view) */
+.taskIdBubbleOnCard {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  min-width: 28px;
+  height: 20px;
+  padding: 0 var(--space-2);
+  font-size: 9px;
+  z-index: 1;
+}
+.boardCarouselSlideActive .card {
+  box-shadow: var(--shadow-card);
+  border-color: rgba(var(--accentRgb), 0.25);
 }
 
 .grid4 {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-top: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  align-items: start;
 }
 
-@media (max-width: 980px) {
-  .grid4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.matrixGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  align-items: start;
 }
 
-@media (max-width: 1200px) {
-  .grid4 {
-    grid-template-columns: repeat(3, 1fr);
-  }
+/* Eisenhower 2x2 Matrix */
+.matrixToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
 }
-
-@media (max-width: 520px) {
-  .grid4 {
-    grid-template-columns: 1fr;
-  }
+.matrixClearFilters {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
 }
-
-.card {
-  border: 1px solid var(--border);
+.matrixClearFilters:hover {
+  background: var(--state-active);
+}
+.matrixLegend {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.matrix2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  min-height: 420px;
+  height: min(72vh, 860px);
+}
+.matrixQuad {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius);
-  background: var(--card);
+  background: var(--surface-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.matrixQuad--over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.25);
+  background: rgba(var(--accentRgb), 0.04);
+}
+.matrixQuadHeader {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-glass);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.matrixQuadHeaderButton {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  font: inherit;
+  color: inherit;
+  background: inherit;
+  transition: background 0.15s ease;
+}
+.matrixQuadHeaderButton:hover {
+  background: var(--state-hover);
+}
+.matrixQuadHeaderButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.matrixQuadHeaderExpandIcon {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  width: 1.25em;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.matrixQuadTitle {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: var(--leading-tight);
+}
+.matrixQuadHint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-right: auto;
+}
+.matrixQuadHeader .pill {
+  flex-shrink: 0;
+}
+.matrixQuadBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.matrixQuadBody .taskCard {
+  flex-shrink: 0;
 }
 
-/* Liquid sheen */
+/* Expanded: one quadrant large, others collapsed (header-only) */
+.matrix2x2--expanded {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 420px;
+  height: min(72vh, 860px);
+}
+.matrix2x2--expanded .matrixQuad--collapsed {
+  min-height: 0;
+  max-height: 52px;
+  overflow: hidden;
+}
+.matrix2x2--expanded .matrixQuad--collapsed .matrixQuadBody {
+  display: none;
+}
+.matrix2x2--expanded .matrixQuad--collapsed .matrixQuadHeader {
+  border-bottom: none;
+}
+.matrix2x2--expanded .matrixQuad--expanded {
+  grid-column: 1 / -1;
+  min-height: 280px;
+}
+.matrix2x2--expanded .matrixQuad--expanded .matrixQuadHeaderExpandIcon {
+  transform: rotate(0deg);
+}
+.matrixQuad--collapsed .matrixQuadHeaderExpandIcon {
+  transform: rotate(-90deg);
+}
+
+/* Tablet: horizontal scroll with snap */
+@media (max-width: 1024px) {
+  .grid4 {
+    grid-template-columns: repeat(5, minmax(200px, 1fr));
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: var(--space-4);
+    padding-bottom: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+  }
+  .grid4 .card {
+    scroll-snap-align: start;
+    min-width: 200px;
+  }
+  .grid4::-webkit-scrollbar {
+    height: 8px;
+  }
+  .grid4::-webkit-scrollbar-track {
+    background: var(--state-hover);
+    border-radius: 999px;
+  }
+  .grid4::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 900px) {
+  .matrixGrid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: var(--space-4);
+    padding-bottom: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+  }
+  .matrixGrid .card {
+    scroll-snap-align: start;
+  }
+  .matrixGrid::-webkit-scrollbar {
+    height: 8px;
+  }
+  .matrixGrid::-webkit-scrollbar-track {
+    background: var(--state-hover);
+    border-radius: 999px;
+  }
+  .matrixGrid::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 720px) {
+  .matrixGrid {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+  }
+  .matrix2x2 {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(200px, auto));
+    min-height: 0;
+  }
+  .matrix2x2--expanded {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    min-height: 0;
+  }
+  .matrix2x2--expanded .matrixQuad--expanded {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid4 {
+    grid-template-columns: repeat(5, minmax(180px, 1fr));
+  }
+  .grid4 .card {
+    min-width: 180px;
+  }
+}
+
+/* Mobile: single-column board with segmented control */
+.boardSegmentWrap {
+  display: none;
+  margin-top: var(--space-4);
+}
+@media (max-width: 640px) {
+  .boardGrid {
+    display: none !important;
+  }
+  .boardSegmentWrap {
+    display: block;
+  }
+  .boardCarouselSlideActive {
+    min-width: 240px;
+  }
+}
+.segmentedControl {
+  display: flex;
+  gap: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+  background: var(--state-hover);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+.segmentedControlOption {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radiusSm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.segmentedControlOption:hover {
+  color: var(--text-primary);
+}
+.segmentedControlOptionActive {
+  background: var(--surface-glass);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-elevated);
+}
+.segmentedControlOption:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Cards (column container, glass)
+   ========================================================================== */
+
+.card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: visible;
+}
+
 .card::before {
   content: "";
   position: absolute;
   inset: -1px;
   pointer-events: none;
   background:
-    radial-gradient(900px 250px at 0% 0%, rgba(255, 255, 255, 0.55), transparent 45%),
-    radial-gradient(700px 250px at 100% 0%, rgba(var(--accentRgb), 0.18), transparent 55%);
-  opacity: 0.55;
+    radial-gradient(900px 250px at 0% 0%, rgba(255, 255, 255, 0.4), transparent 45%),
+    radial-gradient(700px 250px at 100% 0%, rgba(var(--accentRgb), 0.12), transparent 55%);
+  opacity: 0.5;
+}
+
+html[data-theme="dark"] .card::before {
+  opacity: 0.35;
+}
+@media (prefers-color-scheme: dark) {
+  .card::before {
+    opacity: 0.35;
+  }
 }
 
 .card:hover {
-  transform: translateY(-1px);
-  transition: transform 160ms ease;
+  border-color: var(--border-strong);
+  transition: border-color 0.15s ease, transform 0.16s ease;
 }
 
 .cardHeader {
-  padding: 12px;
+  padding: var(--space-3) var(--space-4);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--border);
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .cardTitle {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
 }
 
 .cardBody {
-  padding: 12px;
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
+  min-height: 60px;
 }
 
 .pill {
-  font-size: 11px;
-  padding: 4px 8px;
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  background: var(--state-hover);
+  font-weight: 600;
 }
 
+/* ==========================================================================
+   Task card (draggable)
+   ========================================================================== */
+
 .task {
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.62);
-  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass);
+  padding: var(--space-3) var(--space-3) var(--space-3) 56px;
   position: relative;
+  overflow: visible;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+/* Identifier bubble in reserved left area so title does not overlap */
+.task .taskIdBubbleOnCard {
+  left: var(--space-3);
+  top: var(--space-3);
+  max-width: 44px;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .task::before {
@@ -331,78 +1883,1346 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 40%),
-    radial-gradient(300px 160px at 10% 0%, rgba(var(--accentRgb), 0.10), transparent 60%);
-  opacity: 0.65;
+    linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent 40%),
+    radial-gradient(300px 160px at 10% 0%, rgba(var(--accentRgb), 0.06), transparent 60%);
+  opacity: 0.6;
 }
 
-.task:hover {
-  border-color: rgba(var(--accentRgb), 0.32);
+html[data-theme="dark"] .task::before {
+  opacity: 0.4;
 }
-
 @media (prefers-color-scheme: dark) {
-  .task {
-    background: rgba(28, 28, 30, 0.65);
+  .task::before {
+    opacity: 0.4;
   }
 }
 
+.task:hover {
+  border-color: rgba(var(--accentRgb), 0.28);
+}
+
+.task:focus-within {
+  border-color: rgba(var(--accentRgb), 0.4);
+  box-shadow: 0 0 0 1px rgba(var(--accentRgb), 0.2);
+}
+
+.task.is-dragging {
+  opacity: 0.85;
+  box-shadow: var(--shadow-card);
+  border-color: var(--accent);
+}
+
+/* Hover info tooltip (full title + details) */
+.taskHoverInfo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radiusSm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass-solid);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  transition-delay: 0.25s;
+  max-width: 320px;
+  min-width: 180px;
+  text-align: left;
+}
+/* Portal-rendered tooltip: above anchor, on top of everything, not clipped */
+.taskHoverInfoAnchor {
+  z-index: 9999;
+}
+.taskHoverInfoAnchor .taskHoverInfo--portal {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: var(--space-2);
+  opacity: 1;
+  visibility: visible;
+  max-width: 420px;
+  width: max-content;
+}
+.task:hover .taskHoverInfo,
+.task:focus-within .taskHoverInfo,
+.taskCard:hover .taskHoverInfo,
+.taskCard:focus-within .taskHoverInfo,
+.ganttCard:hover .taskHoverInfo,
+.ganttCard:focus-within .taskHoverInfo {
+  opacity: 1;
+  visibility: visible;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   TaskCard v2 (shared: board, matrix, list)
+   ========================================================================== */
+
+.taskCard {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass);
+  padding: var(--space-3);
+  position: relative;
+  overflow: visible;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.taskCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 40%),
+    radial-gradient(300px 160px at 10% 0%, rgba(var(--accentRgb), 0.05), transparent 60%);
+  opacity: 0.6;
+  border-radius: inherit;
+}
+html[data-theme="dark"] .taskCard::before {
+  opacity: 0.35;
+}
+@media (prefers-color-scheme: dark) {
+  .taskCard::before {
+    opacity: 0.35;
+  }
+}
+.taskCard:hover {
+  border-color: rgba(var(--accentRgb), 0.28);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-elevated);
+}
+.taskCard:focus-within {
+  border-color: rgba(var(--accentRgb), 0.4);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+.taskCard--dragging {
+  opacity: 0.92;
+  transform: scale(1.02);
+  box-shadow: var(--shadow-card);
+  border-color: var(--accent);
+  cursor: grabbing;
+}
+.taskCard--done {
+  opacity: 0.88;
+}
+.taskCard--done .taskCard-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.taskCard--overdue .taskCard-due--overdue {
+  color: var(--semantic-warn);
+  font-weight: 600;
+}
+
+.taskCard-id {
+  min-width: 28px;
+  height: 20px;
+  padding: 0 var(--space-2);
+  font-size: 9px;
+  font-weight: 600;
+  font-family: var(--mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: var(--state-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  max-width: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.taskCard-dragHandle {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: grab;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.taskCard-dragHandle:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.taskCard-dragHandle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.taskCard-dragHandle:active {
+  cursor: grabbing;
+}
+
+.taskCard-header {
+  margin-bottom: var(--space-2);
+}
+.taskCard-title {
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.taskCard-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.taskCard-chip {
+  font-size: 10px;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--state-hover);
+  color: var(--text-muted);
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.taskCard-chip--project {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.taskCard-priority {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+}
+.taskCard-priority--important {
+  border-color: rgba(255, 204, 0, 0.5);
+  background: rgba(255, 204, 0, 0.15);
+  color: var(--semantic-warn);
+}
+.taskCard-priority--urgent {
+  border-color: rgba(255, 59, 48, 0.5);
+  background: rgba(255, 59, 48, 0.15);
+  color: var(--semantic-danger);
+}
+
+.taskCard-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+.taskCard-footerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.taskCard-due {
+  font-weight: 500;
+}
+.taskCard-updated {
+  opacity: 0.85;
+}
+.taskCard-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.taskCard-actionBtn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.taskCard-actionBtn:hover:not(:disabled) {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.taskCard-actionBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.taskCard-actionBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.taskCard-popoverWrap {
+  position: relative;
+}
+.taskCard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.taskCard-menu {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: var(--space-1);
+  min-width: 120px;
+  padding: var(--space-1);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  box-shadow: var(--shadow-card);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.taskCard-menu button {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.taskCard-menu button:hover:not(:disabled) {
+  background: var(--state-hover);
+}
+.taskCard-menu button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.taskCard-menuDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: var(--space-1) 0;
+}
+
+/* List view (Gantt) variant */
+.taskCard--list .taskCard-footer {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.taskCard--list .taskCard-meta {
+  margin-bottom: var(--space-1);
+}
+.taskCard--list .taskCard-footerLeft {
+  flex-wrap: wrap;
+}
+.taskHoverInfoTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: var(--leading-snug);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.taskHoverInfoNotes {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.taskHoverInfoMeta {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: var(--leading-snug);
+}
+.ganttCard {
+  position: relative;
+  overflow: visible;
+}
+
 .taskTitle {
-  font-weight: 650;
-  font-size: 13px;
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.taskTitleFull {
+  -webkit-line-clamp: unset;
 }
 
 .taskMeta {
-  margin-top: 6px;
+  margin-top: var(--space-2);
   display: flex;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
   flex-wrap: wrap;
 }
+
+/* Drag handle: affordance + a11y */
+.taskDragHandle {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.taskDragHandle:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+
+.taskDragHandle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.taskDragHandle:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   Badges (status, important, urgent)
+   ========================================================================== */
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 8px;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.35);
-  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--state-hover);
+  font-size: var(--text-sm);
   line-height: 1;
-}
-
-@media (prefers-color-scheme: dark) {
-  .badge {
-    background: rgba(28, 28, 30, 0.35);
-  }
+  color: var(--text-primary);
 }
 
 .badgeIcon {
   width: 16px;
   display: inline-flex;
   justify-content: center;
+  font-size: 10px;
 }
 
-.badgeNow { border-color: rgba(var(--accentRgb), 0.40); }
+.badgeNow { border-color: rgba(var(--accentRgb), 0.4); }
 .badgeInbox { border-color: rgba(120, 120, 128, 0.35); }
-.badgeNext { border-color: rgba(255, 159, 10, 0.40); }
+.badgeNext { border-color: rgba(255, 159, 10, 0.4); }
 .badgeLater { border-color: rgba(52, 199, 89, 0.35); }
-.badgeDone { border-color: rgba(52, 199, 89, 0.55); background: rgba(52, 199, 89, 0.12); }
+.badgeDone {
+  border-color: rgba(52, 199, 89, 0.55);
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--semantic-success);
+}
 
-.badgeImportant { border-color: rgba(255, 204, 0, 0.45); }
-.badgeUrgent { border-color: rgba(255, 59, 48, 0.45); }
+.badgeImportant {
+  border-color: rgba(255, 204, 0, 0.45);
+  color: var(--semantic-warn);
+}
+
+.badgeUrgent {
+  border-color: rgba(255, 59, 48, 0.45);
+  color: var(--semantic-danger);
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge {
+    background: rgba(28, 28, 30, 0.4);
+  }
+}
+
+/* ==========================================================================
+   Task actions (Matrix toggles)
+   ========================================================================== */
+
+.taskActions {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.taskToggleBtn {
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.taskToggleBtn:hover {
+  background: var(--state-hover);
+  border-color: rgba(var(--accentRgb), 0.3);
+}
+
+.taskToggleBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .taskToggleBtn {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .taskToggleBtn:hover {
+    background: rgba(var(--accentRgb), 0.2);
+  }
+}
+
+/* ==========================================================================
+   Gantt
+   ========================================================================== */
+
+/* Gantt: toolbar full width, then chart and filter side by side at same level */
+.ganttPageWithFilter {
+  flex-direction: column;
+  align-items: stretch;
+}
+.ganttPageWithFilter .ganttToolbar--fullWidth {
+  width: 100%;
+  flex-shrink: 0;
+}
+.ganttChartAndFilter {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.ganttPageWithFilter .ganttChartAndFilter .pageMain {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.ganttPageWithFilter .ganttChartAndFilter .filterPanel {
+  margin-top: 0;
+}
+
+.ganttPageMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.ganttToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.ganttToolbar-clearFilters {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ganttToolbar-clearFilters:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+
+.ganttToolbar-zoomGroup {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  overflow: hidden;
+}
+
+.ganttToolbar-zoom {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ganttToolbar-zoom:last-child {
+  border-right: none;
+}
+
+.ganttToolbar-zoom:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+
+.ganttToolbar-zoom--active {
+  background: var(--accent);
+  color: var(--text-on-accent, #fff);
+}
+
+.ganttChartScroll {
+  flex: 1;
+  min-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface-glass);
+  margin-top: var(--space-2);
+}
+
+.ganttChartInner {
+  position: relative;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.ganttChartHeader {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--surface-glass-solid);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  align-items: center;
+}
+
+.ganttChartHeaderLeft {
+  padding: var(--space-2) var(--space-3);
+  border-right: 1px solid var(--border-subtle);
+  position: sticky;
+  left: 0;
+  background: var(--surface-glass-solid);
+  z-index: 1;
+}
+
+.ganttChartHeaderRight {
+  padding: var(--space-2) 0;
+  min-width: 0;
+}
+
+.ganttChartTick {
+  padding: 0 var(--space-1);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ganttChartTick--weekend {
+  background: rgba(var(--accentRgb), 0.06);
+}
+
+.ganttChartWeekends {
+  position: absolute;
+  z-index: 0;
+}
+
+.ganttChartWeekendCell {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .ganttChartWeekendCell {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ganttTodayLine {
+  position: absolute;
+  width: 2px;
+  background: var(--accent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ganttChartRow {
+  position: absolute;
+  z-index: 1;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: stretch;
+}
+
+.ganttChartRowLeft {
+  position: sticky;
+  left: 0;
+  background: var(--surface-glass);
+  border-right: 1px solid var(--border-subtle);
+  z-index: 1;
+  padding: var(--space-1) var(--space-2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ganttChartRowRight {
+  min-width: 0;
+}
+
+/* GanttRow: title on top, then meta row (chips, dates, ID) – all visible, no scroll */
+.ganttRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 0;
+  font-size: var(--text-xs);
+  width: 100%;
+  line-height: 1.35;
+}
+
+.ganttRow-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.ganttRow-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ganttRow-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ganttRow-chip {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: var(--state-hover);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ganttRow-chip--project {
+  font-weight: 500;
+}
+
+.ganttRow-dates {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.ganttRow-addDates {
+  font: inherit;
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.ganttRow-addDates:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+
+.ganttRow-dateField {
+  flex-shrink: 0;
+}
+
+.ganttRow-dateBtn {
+  font: inherit;
+  font-size: 10px;
+  padding: 2px 4px;
+  border: none;
+  border-radius: var(--radiusXs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ganttRow-dateBtn:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+
+.ganttRow-dateInput {
+  font: inherit;
+  font-size: 10px;
+  padding: 2px 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusXs);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  width: 96px;
+}
+
+.ganttRow-dateSep {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ganttRow-dateStatic {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ganttRow-id {
+  font-size: 9px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* GanttBar */
+.ganttBarWrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.ganttBarWrap--dragging {
+  pointer-events: none;
+}
+
+.ganttBarWrap--dragging .ganttBar {
+  pointer-events: auto;
+}
+
+.ganttBar {
+  position: absolute;
+  background: var(--accent);
+  border-radius: var(--radiusSm);
+  cursor: move;
+  transition: box-shadow 0.15s ease;
+}
+
+.ganttBar:hover {
+  box-shadow: 0 2px 8px rgba(var(--accentRgb), 0.4);
+}
+
+.ganttBar--milestone {
+  width: 12px !important;
+  min-width: 12px;
+  border-radius: 50%;
+  cursor: move;
+}
+
+.ganttBar-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.ganttBar-resize--start {
+  left: 0;
+}
+
+.ganttBar-resize--end {
+  right: 0;
+}
+
+.ganttBar-tooltip {
+  position: absolute;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  box-shadow: var(--shadow-elevated);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ganttBar-tooltip strong {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.ganttBar-tooltip div {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.ganttList {
+  list-style: none;
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ganttCard {
+  padding: var(--space-4) !important;
+}
+
+.ganttCardTitle {
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+
+.ganttCardMeta {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Empty column / drop zone hint
+   ========================================================================== */
+
+.columnEmpty {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  padding: var(--space-4);
+  text-align: center;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--state-dragging);
+}
+
+/* ==========================================================================
+   New task form (Inbox)
+   ========================================================================== */
+
+.newTaskForm {
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--surface-glass);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.newTaskFormLabel {
+  display: block;
+}
+.newTaskFormInput {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusXs);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease;
+}
+.newTaskFormInput::placeholder {
+  color: var(--text-muted);
+}
+.newTaskFormInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+.newTaskFormTextarea {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radiusXs);
+  background: var(--surface-glass-solid);
+  color: var(--text-primary);
+  resize: vertical;
+  min-height: 56px;
+  transition: border-color 0.15s ease;
+}
+.newTaskFormTextarea::placeholder {
+  color: var(--text-muted);
+}
+.newTaskFormTextarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accentRgb), 0.2);
+}
+.newTaskFormRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.newTaskFormCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.newTaskFormCheck input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.newTaskFormStatusLabel {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-right: var(--space-1);
+}
+.newTaskFormStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.newTaskFormStatusOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.newTaskFormStatusOption input {
+  accent-color: var(--accent);
+}
+.newTaskFormActions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+.newTaskFormBtn {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radiusXs);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.newTaskFormBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.newTaskFormBtnSecondary {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.newTaskFormBtnSecondary:hover {
+  background: var(--state-active);
+}
+.newTaskFormBtnPrimary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.newTaskFormBtnPrimary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.newTaskFormBtnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.newTaskFormToggle {
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radiusSm);
+  background: var(--state-dragging);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.newTaskFormToggle:hover {
+  background: var(--state-hover);
+  color: var(--text-primary);
+}
+.newTaskFormWrap {
+  margin-bottom: var(--space-3);
+}
+
+/* ==========================================================================
+   Skeleton loading
+   ========================================================================== */
+
+.skeleton {
+  border-radius: var(--radiusSm);
+  background: linear-gradient(
+    90deg,
+    var(--state-hover) 25%,
+    var(--border-subtle) 50%,
+    var(--state-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.2s ease-in-out infinite;
+}
+
+@keyframes skeleton-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeletonTask {
+  height: 72px;
+}
+
+/* ==========================================================================
+   Responsive: window + mobile
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-4) var(--space-3);
+    padding-left: max(var(--space-3), env(safe-area-inset-left));
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+  }
+  .navbar {
+    padding: var(--space-2) var(--space-3);
+    padding-left: max(var(--space-3), env(safe-area-inset-left));
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+  }
+  .navbarLogo {
+    width: 36px;
+    height: 36px;
+  }
+  .navbarAppName {
+    font-size: var(--text-lg);
+  }
+  .navbarSubtitle {
+    font-size: var(--text-xs);
+  }
+  .navbarLink {
+    padding: var(--space-2) var(--space-3);
+    min-height: 44px;
+    align-items: center;
+  }
+  .navbarNav {
+    gap: var(--space-1);
+  }
+  .boardCarousel {
+    margin-top: var(--space-4);
+    min-height: 360px;
+  }
+  .cardHeader {
+    padding: var(--space-2) var(--space-3);
+  }
+  .cardBody {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+  .taskCard {
+    padding: var(--space-2) var(--space-3);
+  }
+  .taskCard-actionBtn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .taskCard-menu {
+    min-width: 140px;
+  }
+  .taskCard-menu button {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+  }
+  .matrixGrid {
+    margin-top: var(--space-4);
+    gap: var(--space-3);
+  }
+  .ganttList {
+    margin-top: var(--space-4);
+    gap: var(--space-2);
+  }
+  .pageEmpty {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-3) var(--space-3);
+    padding-left: max(var(--space-3), env(safe-area-inset-left));
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+  }
+  .navbar {
+    padding: var(--space-2) var(--space-3);
+  }
+  .navbarSearchInput {
+    width: 240px;
+  }
+  .navbarLogo {
+    width: 32px;
+    height: 32px;
+  }
+  .navbarAppName {
+    font-size: var(--text-md);
+  }
+  .navbarInner {
+    gap: var(--space-2);
+  }
+  .pageWithFilter {
+    margin-top: var(--space-3);
+    gap: var(--space-3);
+  }
+  .filterPanel {
+    margin-top: 0;
+  }
+  .boardCarousel {
+    margin-top: var(--space-3);
+    min-height: 320px;
+  }
+  .taskCard-title {
+    font-size: var(--text-sm);
+    -webkit-line-clamp: 2;
+  }
+  .taskCard-chip {
+    max-width: 72px;
+    font-size: 9px;
+  }
+  .taskHoverInfoAnchor .taskHoverInfo--portal {
+    max-width: min(420px, calc(100vw - var(--space-6)));
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--space-2) var(--space-2);
+    padding-left: max(var(--space-2), env(safe-area-inset-left));
+    padding-right: max(var(--space-2), env(safe-area-inset-right));
+  }
+  .navbarNav {
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: var(--space-1);
+  }
+  .navbarNav::-webkit-scrollbar {
+    display: none;
+  }
+  .navbarLink {
+    flex-shrink: 0;
+  }
+  .matrixGrid {
+    gap: var(--space-2);
+  }
+  .matrixGrid .card {
+    min-width: 0;
+  }
+  .newTaskForm {
+    padding: var(--space-2);
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.title { font-size: var(--text-md); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.subtitle { margin-top: 2px; font-size: var(--text-sm); color: var(--text-muted); }
 
 .kbd {
   font-family: var(--mono);
-  font-size: 12px;
-  padding: 2px 6px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.35);
+  font-size: var(--text-sm);
+  padding: 2px var(--space-2);
+  border-radius: var(--radiusXs);
+  border: 1px solid var(--border-subtle);
+  background: var(--state-hover);
 }
 
 .small {
-  font-size: 13px;
-  color: var(--muted);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

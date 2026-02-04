@@ -20,19 +20,20 @@ export function writeTasksToMarkdown(tasks: Task[]) {
   let md = fs.readFileSync(TASKS_MD_PATH, "utf8");
 
   const byStatus: Record<TaskStatus, Task[]> = {
+    BACKLOG: [],
     NOW: [],
     NEXT: [],
     LATER: [],
     INBOX: [],
     DONE: [],
   };
-  for (const t of tasks) byStatus[t.status].push(t);
+  for (const t of tasks) byStatus[t.status]?.push(t);
 
   (Object.keys(byStatus) as TaskStatus[]).forEach((status) => {
     const heading = statusToMdHeading[status];
     const list = byStatus[status]
       .sort((a, b) => a.order - b.order)
-      .map((t) => `- ${status === "DONE" ? "[x]" : "[ ]"} ${mdEscape(t.title)}`)
+      .map((t) => `- ${status === "DONE" ? "[x]" : "[ ]"} \`${t.id}\` ${mdEscape(t.title)}`)
       .join("\n");
     const replacementBody = "\n" + (list ? list + "\n" : "-\n");
 
@@ -55,7 +56,7 @@ export function seedFromMarkdownIfStoreEmpty(tasks: Task[]): Task[] {
 
   const md = fs.readFileSync(TASKS_MD_PATH, "utf8");
   const imported: Task[] = [];
-  const statusOrder: TaskStatus[] = ["NOW", "NEXT", "LATER", "INBOX", "DONE"];
+  const statusOrder: TaskStatus[] = ["NOW", "NEXT", "LATER", "INBOX", "DONE", "BACKLOG"];
 
   const now = new Date().toISOString();
   for (const status of statusOrder) {
@@ -71,10 +72,15 @@ export function seedFromMarkdownIfStoreEmpty(tasks: Task[]): Task[] {
 
     for (const line of lines) {
       const checked = /^[-*]\s*\[[xX]\]/.test(line);
-      const title = line.replace(/^[-*]\s*(\[[ xX]\]\s*)?/, "").trim();
-      if (!title || title === "-") continue;
+      let rest = line.replace(/^[-*]\s*(\[[ xX]\]\s*)?/, "").trim();
+      if (!rest || rest === "-") continue;
+      // Optional leading `id` in backticks for agent reference (e.g. `td-001` Title)
+      const idMatch = rest.match(/^`([^`]+)`\s+(.*)$/);
+      const id = idMatch ? idMatch[1] : cryptoRandomId();
+      const title = idMatch ? idMatch[2].trim() : rest;
+      if (!title) continue;
       imported.push({
-        id: cryptoRandomId(),
+        id,
         title,
         status: checked ? "DONE" : status,
         order: imported.filter((t) => t.status === (checked ? "DONE" : status)).length,

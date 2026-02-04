@@ -4,13 +4,23 @@ import { seedFromMarkdownIfStoreEmpty, writeTasksToMarkdown } from "@/lib/markdo
 import { TaskStore } from "@/lib/types";
 
 export async function GET() {
-  const store = readStore();
-  const seeded = seedFromMarkdownIfStoreEmpty(store.tasks);
-  if (seeded.length && store.tasks.length === 0) {
-    store.tasks = seeded;
-    writeStore(store);
+  try {
+    const store = readStore();
+    const seeded = seedFromMarkdownIfStoreEmpty(store.tasks);
+    if (seeded.length && store.tasks.length === 0) {
+      store.tasks = seeded;
+      writeStore(store);
+    }
+    // Keep TASKS.md in sync when tasks are read (e.g. after agent edits tasks.json)
+    writeTasksToMarkdown(store.tasks);
+    return NextResponse.json(store);
+  } catch (err) {
+    console.error("[GET /api/tasks]", err);
+    return NextResponse.json(
+      { version: 1, updatedAt: new Date().toISOString(), tasks: [] },
+      { status: 200 }
+    );
   }
-  return NextResponse.json(store);
 }
 
 export async function PUT(req: Request) {

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:1005": "next dev -p 1005",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

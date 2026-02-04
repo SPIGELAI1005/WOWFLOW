@@ -1,4 +1,4 @@
-export type TaskStatus = "INBOX" | "NOW" | "NEXT" | "LATER" | "DONE";
+export type TaskStatus = "BACKLOG" | "INBOX" | "NOW" | "NEXT" | "LATER" | "DONE";
 
 export type Task = {
   id: string;
@@ -28,9 +28,10 @@ export type TaskStore = {
   tasks: Task[];
 };
 
-export const STATUSES: TaskStatus[] = ["INBOX", "NOW", "NEXT", "LATER", "DONE"];
+export const STATUSES: TaskStatus[] = ["INBOX", "NOW", "NEXT", "LATER", "DONE", "BACKLOG"];
 
 export const STATUS_LABEL: Record<TaskStatus, string> = {
+  BACKLOG: "Backlog",
   INBOX: "Inbox",
   NOW: "Now",
   NEXT: "Next",
@@ -39,6 +40,7 @@ export const STATUS_LABEL: Record<TaskStatus, string> = {
 };
 
 export const statusToMdHeading: Record<TaskStatus, string> = {
+  BACKLOG: "BACKLOG (not yet triaged)",
   NOW: "NOW (today)",
   NEXT: "NEXT (soon)",
   LATER: "LATER (someday)",
