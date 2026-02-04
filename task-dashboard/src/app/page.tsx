@@ -22,6 +22,7 @@ import { FilterPanelContent } from "@/components/FilterPanelContent";
 import { TaskCard, type TaskCardCallbacks } from "@/components/TaskCard";
 import { EmptyColumn } from "@/components/ui/EmptyColumn";
 import { NewTaskForm, type NewTaskPayload } from "@/components/ui/NewTaskForm";
+import { TaskModal } from "@/components/ui/TaskModal";
 import { TaskHoverInfo } from "@/components/ui/TaskHoverInfo";
 import { TaskSkeleton } from "@/components/ui/TaskSkeleton";
 import { useFilter, useVisibleTasks, useFilterOptions } from "@/context/FilterContext";
@@ -46,6 +47,8 @@ export default function HomePage() {
   const { filters } = useFilter();
   const [activeColumnStatus, setActiveColumnStatus] = useState<TaskStatus>("NOW");
 
+  const [editTaskId, setEditTaskId] = useState<string | null>(null);
+
   useEffect(() => {
     fetch("/api/tasks")
       .then((r) => {
@@ -64,6 +67,11 @@ export default function HomePage() {
 
   const tasks = store?.tasks ?? [];
   const visibleTasks = useVisibleTasks(tasks);
+
+  const editTask = useMemo(() => {
+    if (!editTaskId) return null;
+    return tasks.find((t) => t.id === editTaskId) ?? null;
+  }, [editTaskId, tasks]);
   const { projects, tags } = useFilterOptions(tasks);
 
   const tasksByStatus = useMemo(() => {
@@ -317,6 +325,7 @@ export default function HomePage() {
               onToggleUrgent: handleToggleUrgent,
               onSetDue: handleSetDue,
               onMove: handleMove,
+              onOpenDetails: (id) => setEditTaskId(id),
             }}
           />
         </div>
@@ -341,6 +350,7 @@ export default function HomePage() {
               onToggleUrgent: handleToggleUrgent,
               onSetDue: handleSetDue,
               onMove: handleMove,
+              onOpenDetails: (id) => setEditTaskId(id),
             }}
           />
         </div>
@@ -356,6 +366,7 @@ export default function HomePage() {
               onToggleUrgent: handleToggleUrgent,
               onSetDue: handleSetDue,
               onMove: handleMove,
+              onOpenDetails: (id) => setEditTaskId(id),
             }}
           />
         </div>
@@ -366,6 +377,29 @@ export default function HomePage() {
     <div className="pageWithFilter">
       <main className="pageMain">
         {boardContent}
+
+        <TaskModal
+          open={!!editTask}
+          mode="edit"
+          task={editTask ?? undefined}
+          onClose={() => setEditTaskId(null)}
+          onSubmit={(payload) => {
+            if (!editTask) return;
+            updateTask((t) =>
+              t.id === editTask.id
+                ? {
+                    ...t,
+                    title: payload.title,
+                    notes: payload.notes,
+                    status: payload.status,
+                    important: payload.important,
+                    urgent: payload.urgent,
+                  }
+                : t
+            );
+            setEditTaskId(null);
+          }}
+        />
 
         <p className="small" style={{ marginTop: "var(--space-4)" }}>
           Source of truth is <code style={{ fontFamily: "var(--mono)" }}>tasks.json</code>, and we keep{" "}
