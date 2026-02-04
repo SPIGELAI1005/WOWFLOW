@@ -115,6 +115,7 @@ body {
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
   position: relative;
 }
 
@@ -939,6 +940,9 @@ html[data-theme="dark"] .navbarSearchInput:focus {
   letter-spacing: var(--tracking-tighter);
   color: var(--text-primary);
   line-height: var(--leading-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .navbarSubtitle {
@@ -1063,6 +1067,39 @@ html[data-theme="dark"] .navbarThemeBtn:hover {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* Hamburger: hidden on desktop */
+.navbarHamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radiusSm);
+  background: var(--state-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.navbarHamburger:hover {
+  background: var(--state-active);
+}
+.navbarHamburgerBar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.navbarMobileBackdrop {
+  display: none;
 }
 
 /* ==========================================================================
@@ -3057,6 +3094,81 @@ html[data-theme="dark"] .taskCard::before {
     padding-left: max(var(--space-3), env(safe-area-inset-left));
     padding-right: max(var(--space-3), env(safe-area-inset-right));
   }
+  .navbarInner {
+    flex-wrap: nowrap;
+  }
+  .navbarHamburger {
+    display: flex;
+    order: 2;
+    margin-left: auto;
+  }
+  .navbarNav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding: var(--space-3);
+    padding-bottom: var(--space-4);
+    padding-left: max(var(--space-3), env(safe-area-inset-left));
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+    background: var(--surface-glass-solid);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    z-index: 19;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+  }
+  .navbarMobileOpen .navbarNav {
+    max-height: 80vh;
+    overflow-y: auto;
+    opacity: 1;
+  }
+  .navbarMobileBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 18;
+    background: rgba(0, 0, 0, 0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .navbarMobileOpen .navbarSearchWrap {
+    width: 100%;
+  }
+  .navbarMobileOpen .navbarSearchInput {
+    width: 100%;
+    max-width: none;
+  }
+  .navbarLink {
+    padding: var(--space-3) var(--space-4);
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+  }
+  .navbarNav .navbarThemeBtn {
+    min-height: 48px;
+    justify-content: center;
+    width: 100%;
+  }
+  .navbarSeparator {
+    width: 100%;
+    height: 1px;
+    margin: var(--space-1) 0;
+  }
   .navbarLogo {
     width: 36px;
     height: 36px;
@@ -3066,11 +3178,6 @@ html[data-theme="dark"] .taskCard::before {
   }
   .navbarSubtitle {
     font-size: var(--text-xs);
-  }
-  .navbarLink {
-    padding: var(--space-2) var(--space-3);
-    min-height: 44px;
-    align-items: center;
   }
   .navbarNav {
     gap: var(--space-1);
@@ -3126,17 +3233,23 @@ html[data-theme="dark"] .taskCard::before {
     padding: var(--space-2) var(--space-3);
   }
   .navbarSearchInput {
-    width: 240px;
+    width: 100%;
+    max-width: none;
   }
   .navbarLogo {
     width: 32px;
     height: 32px;
   }
   .navbarAppName {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
+    max-width: 180px;
   }
   .navbarInner {
     gap: var(--space-2);
+  }
+  .navbarLink {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
   }
   .pageWithFilter {
     margin-top: var(--space-3);

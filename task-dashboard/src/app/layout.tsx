@@ -11,7 +11,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CO:FE(X) // Task Dashboard",
+  title: "CO:FE(X) // OpenClaw Task Dashboard for George",
   description: "Tasks board + Eisenhower matrix + Gantt chart",
 };
 

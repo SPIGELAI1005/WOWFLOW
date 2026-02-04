@@ -24,10 +24,15 @@ All notable changes to the Task Dashboard and OPENCLAW_CO_FE_X repo.
 - **Active (focused)**: Blue accent border, light blue background tint, blue focus ring (box-shadow).
 - **Size**: Width increased by 50% (330px desktop, 240px mobile); height unchanged (40px, original padding and font-size).
 
+#### App name & mobile
+- **App name**: Renamed to **CO:FE(X) // OpenClaw Task Dashboard for George** (layout metadata + navbar). Title truncates with ellipsis on small screens (max-width 180px at 640px).
+- **Mobile optimization**: Body `-webkit-text-size-adjust: 100%`; touch targets ≥44–48px for nav links and theme; safe-area insets; full-width search in mobile menu.
+- **Hamburger menu**: At viewport ≤768px, nav links are hidden and a hamburger button (44×44px, three bars) is shown. Click toggles a slide-down panel (glass style, max-height 80vh) with search, Kanban, Eisenhower Matrix, Gantt Chart, theme toggle, and extra slot. Backdrop click or Escape closes the menu; link click closes and navigates.
+
 ---
 
 ## Previous work (summary)
 - Eisenhower Matrix: 2×2 layout, drag-and-drop, expand/collapse quadrants.
 - Gantt: Full-year timeline, Day/Week/Month zoom, sticky column, today line, weekend shading, draggable/resizable bars, row virtualization.
-- Kanban: Backlog section added (right of Done). App/subtitle names set to CO:FE(X) // Task Dashboard, Gantt Chart, Kanban List.
+- Kanban: Backlog section added (right of Done). App/subtitle names set to CO:FE(X) // OpenClaw Task Dashboard for George, Gantt Chart, Kanban List.
 - Navbar: Floating, frozen-glass style; filter section aligned with chart where applicable.
