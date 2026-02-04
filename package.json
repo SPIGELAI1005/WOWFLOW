@@ -1,0 +1,10 @@
+{
+  "name": "openclaw-co-fe-x",
+  "private": true,
+  "description": "Root package; Next.js app is in task-dashboard/",
+  "scripts": {
+    "build": "cd task-dashboard && npm ci && npm run build",
+    "install:app": "cd task-dashboard && npm install",
+    "dev": "cd task-dashboard && npm run dev"
+  }
+}

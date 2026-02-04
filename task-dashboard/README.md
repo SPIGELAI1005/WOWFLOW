@@ -28,11 +28,28 @@ Open http://localhost:3000
 
 ## Deploying on Vercel (fix 404 NOT_FOUND)
 
-The Next.js app lives in **`task-dashboard/`**, not the repo root. You must set the **Root Directory** in Vercel:
+The Next.js app lives in **`task-dashboard/`**, not the repo root. Vercel must use this folder as the project root.
 
-1. Vercel Dashboard → your project → **Settings** → **General**.
-2. Under **Root Directory**, click **Edit**, enter **`task-dashboard`**, then **Save**.
-3. Redeploy (Deployments → … on latest → **Redeploy**).
+### Step 1: Set Root Directory
+
+1. Open [Vercel Dashboard](https://vercel.com/dashboard) → your project.
+2. Go to **Settings** → **General**.
+3. Find **Root Directory** → click **Edit**.
+4. Enter exactly: **`task-dashboard`** (no leading or trailing slash).
+5. Click **Save**.
+
+### Step 2: Redeploy with clean cache
+
+1. Go to **Deployments**.
+2. Open the **…** menu on the latest deployment.
+3. Click **Redeploy**.
+4. Check **Clear build cache and redeploy**, then confirm.
+
+### Step 3: If you still get 404
+
+- **Check the build**: Open the latest deployment → **Building** / **Build Logs**. The build must finish with “Build Completed”. If it failed (e.g. missing `package.json`), Root Directory is not applied or is wrong.
+- **Re-create the project**: Delete the Vercel project and **Import** the repo again. When asked for “Root Directory” or “Project directory”, choose **`task-dashboard`** so the app is detected correctly from the start.
+- **Confirm the value**: In Settings → General, Root Directory must be exactly `task-dashboard` (not `./task-dashboard` or `/task-dashboard`).
 
 If Root Directory is left blank, Vercel builds from the repo root (no Next.js app there) and every request returns **404 NOT_FOUND**.
 
