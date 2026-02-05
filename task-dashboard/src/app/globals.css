@@ -4438,23 +4438,30 @@ html[data-theme="dark"] .ctDayNavPicker::-webkit-calendar-picker-indicator {
   }
 
   .ctDayHeaderContent {
-    margin-left: 28%;
-    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    margin-left: 50%;
+    padding: var(--space-2) var(--space-3);
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+  }
+
+  .ctDayHeaderTop {
+    width: 100%;
+  }
+
+  .ctDayHeaderTitles {
+    align-items: flex-start;
   }
 
   /* Hide subtitle and controls on mobile, keep title visible */
   .ctDayHeaderSubtitle,
   .ctDayHeaderActions,
-  .ctDayNav,
-  .ctDayHeaderTop {
+  .ctDayNav {
     display: none;
   }
 
   .ctDayHeaderTitle {
     font-size: 1rem;
-    text-align: center;
+    text-align: left;
   }
 }
 
@@ -4965,28 +4972,6 @@ html[data-theme="dark"] .ctDayNavPicker::-webkit-calendar-picker-indicator {
   .ctPage {
     padding: var(--space-3);
     gap: var(--space-4);
-  }
-
-  .ctDayHeader {
-    min-height: 130px;
-  }
-
-  .ctDayHeaderBgImage {
-    height: 120%;
-    left: -15px;
-  }
-
-  .ctDayHeaderContent {
-    margin-left: 30%;
-    padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  }
-
-  .ctDayHeaderTitle {
-    font-size: var(--text-lg);
-  }
-
-  .ctDayNav {
-    flex-wrap: wrap;
   }
 
   .ctSectionHeader {
