@@ -107,6 +107,7 @@ export function Navbar() {
               href={href}
               className={`navbarLink ${path === href ? "navbarLinkActive" : ""}`}
               title={label}
+              onClick={closeMobileMenu}
             >
               <span className="navbarLinkFull">{label}</span>
               <span className="navbarLinkShort" aria-hidden>{shortLabel}</span>
