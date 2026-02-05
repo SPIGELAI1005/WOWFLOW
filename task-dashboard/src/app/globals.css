@@ -4442,12 +4442,15 @@ html[data-theme="dark"] .ctDayNavPicker::-webkit-calendar-picker-indicator {
     padding: var(--space-2) var(--space-3) var(--space-2) 0;
   }
 
-  /* Hide title and controls on mobile, keep layout */
-  .ctDayHeaderTitle,
+  /* Hide subtitle and controls on mobile, keep title visible */
   .ctDayHeaderSubtitle,
   .ctDayHeaderActions,
   .ctDayNav {
     display: none;
+  }
+
+  .ctDayHeaderTitle {
+    font-size: 1rem;
   }
 }
 
