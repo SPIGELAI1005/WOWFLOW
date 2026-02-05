@@ -4429,24 +4429,24 @@ html[data-theme="dark"] .ctDayNavPicker::-webkit-calendar-picker-indicator {
 /* Mobile layout */
 @media (max-width: 640px) {
   .ctDayHeader {
-    min-height: 120px;
-    justify-content: center;
+    min-height: 110px;
   }
 
   .ctDayHeaderBgImage {
-    position: relative;
-    left: 0;
-    top: 0;
-    transform: none;
-    height: 100%;
-    max-height: 120px;
-    width: auto;
-    margin: 0 auto;
-    -webkit-mask-image: none;
-    mask-image: none;
+    height: 115%;
+    left: -10px;
   }
 
   .ctDayHeaderContent {
+    margin-left: 28%;
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  }
+
+  /* Hide title and controls on mobile, keep layout */
+  .ctDayHeaderTitle,
+  .ctDayHeaderSubtitle,
+  .ctDayHeaderActions,
+  .ctDayNav {
     display: none;
   }
 }
