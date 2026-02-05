@@ -1928,6 +1928,19 @@ html[data-theme="dark"] .commandPaletteFooter {
   font-size: 10px;
 }
 
+/* Mobile: center dropdown on screen */
+@media (max-width: 640px) {
+  .commandPaletteDropdown {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100vw - 32px);
+    max-width: 360px;
+  }
+}
+
 /* ==========================================================================
    Tabs / Chips (filter, theme)
    ========================================================================== */
