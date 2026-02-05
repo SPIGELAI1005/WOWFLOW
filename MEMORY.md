@@ -5,8 +5,8 @@ Project context and conventions for the Task Dashboard and related tooling.
 ## Project overview
 - **Repo**: OPENCLAW_CO_FE_X – Task Dashboard (Next.js), local-first, iOS/liquid-glass UI.
 - **App name**: CO:FE(X) // OpenClaw Task Dashboard for George.
-- **Views**: Kanban List (`/`), Eisenhower Matrix (`/matrix`), Gantt Chart (`/gantt`).
-- **Stack**: Next.js App Router, React, TypeScript, Tailwind-style CSS (globals.css), FilterContext for filters/saved views.
+- **Views**: Coffee Talk (`/coffee-talk`), Kanban List (`/`), Eisenhower Matrix (`/matrix`), Gantt Chart (`/gantt`).
+- **Stack**: Next.js App Router, React, TypeScript, Tailwind-style CSS (globals.css), FilterContext for filters/saved views, Supabase for persistence.
 
 ## Task Dashboard conventions
 - **Navbar**: Fixed, floating, glassmorphism (backdrop-filter). **No left sidebar**; nav is in the header. Order: brand (logo + app name + subtitle) → **search/command field** → **nav links** (Kanban List, Eisenhower Matrix, Gantt Chart) → ThemeToggle. Nav links sit **between** search and mode button. At ≤1024px nav links show abbreviations (KL, EM, GC); header stays single row (`flex-wrap: nowrap`), brand can truncate. `overflow: visible` so the command palette dropdown is not clipped. **Mobile (≤768px)**: Hamburger toggles slide-down panel (search, links, theme); backdrop + Escape closes; link click closes and navigates. App name truncates with ellipsis on small screens.
@@ -19,6 +19,7 @@ Project context and conventions for the Task Dashboard and related tooling.
 - **Styling**: Prefer CSS in `globals.css` with BEM-like class names. Dark theme: `html[data-theme="dark"]` and `@media (prefers-color-scheme: dark)` as **separate** rules (no comma between selector and `@media`).
 - **Gantt**: Day/Week/Month zoom, sticky left column, today line, weekend shading, draggable/resizable bars, row virtualization.
 - **Eisenhower Matrix**: 2×2 quadrants, drag-and-drop, expand/collapse. Kanban has a Backlog section (right of Done).
+- **Coffee Talk**: Daily reflection page at `/coffee-talk`. 7 sections (TOP To-Do's, TOP News, TOP Business Ideas, My Projects, My Achievements, How to Improve, Lessons Learned). Header with OpenClaw image (CSS mask gradient), typewriter title animation cycling through fun variants with colored words (white/red/silver). Sections use same liquid glass styling as other pages. Data stored in localStorage + synced to Supabase. Local `.md` files in `/coffee-talk/` folder stay in sync (TOP_TODOS.md, TOP_NEWS.md, etc.). Archive drawer for past days. "Ask OpenClaw" button per section (mock AI adapter).
 
 ## Code style (from user rules)
 - TypeScript, functional components, interfaces over types, no enums (use maps).

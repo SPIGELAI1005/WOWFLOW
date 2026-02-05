@@ -10,9 +10,11 @@ const PAGE_SUBTITLES: Record<string, string> = {
   "/": "Kanban List · Drag to reorder",
   "/matrix": "Eisenhower Matrix · Important vs Urgent",
   "/gantt": "Gantt Chart · Tasks with start and due dates",
+  "/coffee-talk": "Daily reflection with OpenClaw",
 };
 
 const NAV_LINKS = [
+  { href: "/coffee-talk", label: "Coffee Talk", short: "CT" },
   { href: "/", label: "Kanban List", short: "KL" },
   { href: "/matrix", label: "Eisenhower Matrix", short: "EM" },
   { href: "/gantt", label: "Gantt Chart", short: "GC" },
@@ -21,6 +23,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -28,6 +31,7 @@ export function Navbar() {
 
   const subtitle = PAGE_SUBTITLES[path] ?? "Task Dashboard";
   const close = useCallback(() => setOpen(false), []);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   const registerKeyHandler = useCallback((handler: ((e: React.KeyboardEvent) => void) | null) => {
     paletteKeyHandlerRef.current = handler;
@@ -55,8 +59,13 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", onMouseDown);
   }, [open]);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [path]);
+
   return (
-    <header className="navbar navbarMinimal">
+    <header className={`navbar navbarMinimal ${mobileMenuOpen ? "navbarMobileOpen" : ""}`}>
       <div className="navbarInner navbarMinimalInner">
         <Link href="/" className="navbarBrand" aria-label="Home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -103,9 +112,28 @@ export function Navbar() {
               <span className="navbarLinkShort" aria-hidden>{shortLabel}</span>
             </Link>
           ))}
+          <span className="navbarSeparator" />
+          <ThemeToggle />
         </nav>
-        <ThemeToggle />
+        <button
+          type="button"
+          className="navbarHamburger"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          <span className="navbarHamburgerBar" />
+          <span className="navbarHamburgerBar" />
+          <span className="navbarHamburgerBar" />
+        </button>
       </div>
+      {mobileMenuOpen && (
+        <div
+          className="navbarMobileBackdrop"
+          onClick={closeMobileMenu}
+          aria-hidden
+        />
+      )}
     </header>
   );
 }

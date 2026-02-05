@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readStore, writeStore, normalizeOrders } from "@/lib/store";
 import { seedFromMarkdownIfStoreEmpty, writeTasksToMarkdown } from "@/lib/markdownSync";
+import { fetchSupabaseTasks, saveSupabaseTasks } from "@/lib/supabase";
 import { TaskStore } from "@/lib/types";
 
 function isGithubMode() {
@@ -8,6 +9,13 @@ function isGithubMode() {
   // Enable via env on Vercel: TASKS_SOURCE=github
   // Provide URL via: TASKS_GITHUB_RAW_URL=https://raw.githubusercontent.com/<owner>/<repo>/<branch>/tasks.json
   return process.env.TASKS_SOURCE === "github";
+}
+
+function isSupabaseMode() {
+  // Option B: Vercel reads/writes tasks from Supabase (full CRUD)
+  // Enable via env on Vercel: TASKS_SOURCE=supabase
+  // Provide: SUPABASE_URL and SUPABASE_ANON_KEY
+  return process.env.TASKS_SOURCE === "supabase";
 }
 
 async function fetchGithubStore(): Promise<TaskStore> {
@@ -29,11 +37,24 @@ async function fetchGithubStore(): Promise<TaskStore> {
 
 export async function GET() {
   try {
+    // Option A: GitHub mode (read-only)
     if (isGithubMode()) {
       const store = await fetchGithubStore();
       return NextResponse.json(store);
     }
 
+    // Option B: Supabase mode (full CRUD)
+    if (isSupabaseMode()) {
+      const tasks = await fetchSupabaseTasks();
+      const store: TaskStore = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        tasks,
+      };
+      return NextResponse.json(store);
+    }
+
+    // Default: File-based storage (local development)
     const store = readStore();
     const seeded = seedFromMarkdownIfStoreEmpty(store.tasks);
     if (seeded.length && store.tasks.length === 0) {
@@ -53,6 +74,7 @@ export async function GET() {
 }
 
 export async function PUT(req: Request) {
+  // GitHub mode is read-only
   if (isGithubMode()) {
     return NextResponse.json(
       {
@@ -68,15 +90,32 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
+  const normalizedTasks = normalizeOrders(incoming.tasks).map((t) => ({
+    ...t,
+    updatedAt: new Date().toISOString(),
+  }));
+
   const store: TaskStore = {
     version: 1,
     updatedAt: new Date().toISOString(),
-    tasks: normalizeOrders(incoming.tasks).map((t) => ({
-      ...t,
-      updatedAt: new Date().toISOString(),
-    })),
+    tasks: normalizedTasks,
   };
 
+  // Option B: Supabase mode (full CRUD)
+  if (isSupabaseMode()) {
+    try {
+      await saveSupabaseTasks(normalizedTasks);
+      return NextResponse.json(store);
+    } catch (err) {
+      console.error("[PUT /api/tasks] Supabase error:", err);
+      return NextResponse.json(
+        { error: "Failed to save tasks to Supabase" },
+        { status: 500 }
+      );
+    }
+  }
+
+  // Default: File-based storage (local development)
   writeStore(store);
   writeTasksToMarkdown(store.tasks);
   return NextResponse.json(store);

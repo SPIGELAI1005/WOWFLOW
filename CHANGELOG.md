@@ -6,6 +6,23 @@ All notable changes to the Task Dashboard and OPENCLAW_CO_FE_X repo.
 
 ### Task Dashboard
 
+#### Coffee Talk Page (NEW)
+- **New route**: `/coffee-talk` – Daily reflection and planning hub between user and OpenClaw AI.
+- **7 sections**: TOP To-Do's, TOP News, TOP Business Ideas, My Projects, My Achievements, How to Improve, Lessons Learned.
+- **Layout**: 2-column grid on desktop (3 sections left, 3 sections right), Lessons Learned spans full width below. Single column on mobile.
+- **Header with image**: OpenClaw logo on left with CSS mask gradient fade-out; title, subtitle, date nav, and archive button on right.
+- **Typewriter title animation**: Title cycles through fun variants (COFFEE TALK, CO:FE(X), COFFEE FEDERATION X, LOBSTER TALK, etc.) with typing/erasing effect and blinking cursor.
+- **Title colors**: First word white, second word red (#ff3b30), third word+ silver/grey.
+- **Minimalist icons**: Section icons use geometric symbols (◇ ○ ▸ □ ◆ △ ▽) instead of emojis; action buttons use SVG icons.
+- **Liquid glass sections**: Same glassmorphism styling as Kanban/Matrix; hover lifts sections with accent border.
+- **Archive drawer**: Slide-out panel showing past days with preview stats.
+- **Item CRUD**: Add, edit, delete items inline; creator badges ("You" / "OpenClaw").
+- **"Ask OpenClaw" button**: Per-section AI suggestion trigger (mock adapter).
+- **Daily bootstrap**: Auto-creates today's day with tasks (NOW, due today, urgent) and active projects.
+- **Supabase integration**: Coffee Talk data syncs to Supabase `coffee_talk_days` table.
+- **Local markdown files**: 7 `.md` files in `/coffee-talk/` folder (TOP_TODOS.md, TOP_NEWS.md, etc.) stay in sync with data, similar to TASKS.md.
+- **Theme support**: Header and all elements adapt to light/dark/auto mode.
+
 #### Navigation (header only, no sidebar)
 - **Left sidebar removed**: Menu moved back into the header. AppShell now has Navbar + app-body + app-main + container (no CollapsibleNavSidebar).
 - **Nav links in header**: Kanban List, Eisenhower Matrix, Gantt Chart are in the navbar **between** the search field and the theme/mode button. Active route uses `navbarLinkActive` (accent background/border).
