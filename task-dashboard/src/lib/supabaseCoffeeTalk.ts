@@ -1,13 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
-import type { CoffeeTalkDay, CoffeeTalkItem } from "./coffeeTalkTypes";
+import type {
+  CoffeeTalkDay,
+  CoffeeTalkItem,
+  CoffeeTalkTodoItem,
+  CoffeeTalkProjectItem,
+} from "./coffeeTalkTypes";
 
 // Database row type for coffee_talk_days table
 interface CoffeeTalkDayRow {
   date: string; // Primary key (yyyy-mm-dd)
   top_news: CoffeeTalkItem[];
   top_business_ideas: CoffeeTalkItem[];
-  top_todos: CoffeeTalkItem[];
-  my_projects: CoffeeTalkItem[];
+  top_todos: CoffeeTalkTodoItem[];
+  my_projects: CoffeeTalkProjectItem[];
   my_achievements: CoffeeTalkItem[];
   improvements: CoffeeTalkItem[];
   lessons_learned: CoffeeTalkItem[];
