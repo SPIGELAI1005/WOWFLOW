@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -22,13 +21,15 @@ import {
   setLastViewId,
   type SavedView,
 } from "@/lib/savedViews";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
 
-const FILTER_STORAGE_KEY = "cofe-filters";
+const FILTER_STORAGE_KEY = "wowflow-filters";
+const LEGACY_FILTER_STORAGE_KEYS = ["cofe-filters"];
 
 function loadFiltersFromStorage(): TaskFilters {
   if (typeof window === "undefined") return DEFAULT_FILTERS;
   try {
-    const raw = localStorage.getItem(FILTER_STORAGE_KEY);
+    const raw = getStorageItem([FILTER_STORAGE_KEY, ...LEGACY_FILTER_STORAGE_KEYS]);
     if (!raw) return DEFAULT_FILTERS;
     const parsed = JSON.parse(raw) as unknown;
     if (parsed && typeof parsed === "object") {
@@ -43,7 +44,7 @@ function loadFiltersFromStorage(): TaskFilters {
 function persistFilters(filters: TaskFilters): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(filters));
+    setStorageItem(FILTER_STORAGE_KEY, JSON.stringify(filters), LEGACY_FILTER_STORAGE_KEYS);
   } catch {
     // ignore
   }
@@ -76,51 +77,64 @@ interface FilterContextValue {
 const FilterContext = createContext<FilterContextValue | null>(null);
 
 export function FilterProvider({ children }: { children: React.ReactNode }) {
-  const [filters, setFiltersState] = useState<TaskFilters>(DEFAULT_FILTERS);
-  const [savedViews, setSavedViewsState] = useState<SavedView[]>([]);
-  const [lastViewId, setLastViewIdState] = useState<string | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
+  const [savedViews, setSavedViewsState] = useState<SavedView[]>(() => loadSavedViews());
+  const [lastViewId, setLastViewIdState] = useState<string | null>(() => getLastViewId());
+  const [filters, setFiltersState] = useState<TaskFilters>(() => {
     const views = loadSavedViews();
     const lastId = getLastViewId();
-    setSavedViewsState(views);
-    setLastViewIdState(lastId);
     const view = lastId ? views.find((v) => v.id === lastId) : null;
-    setFiltersState(view ? view.filters : loadFiltersFromStorage());
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    persistFilters(filters);
-  }, [filters, hydrated]);
+    return view ? view.filters : loadFiltersFromStorage();
+  });
 
   const setFilters = useCallback(
     (f: TaskFilters | ((prev: TaskFilters) => TaskFilters)) => {
-      setFiltersState((prev) => (typeof f === "function" ? f(prev) : f));
+      setFiltersState((prev) => {
+        const next = typeof f === "function" ? f(prev) : f;
+        persistFilters(next);
+        return next;
+      });
     },
     []
   );
 
   const setSearch = useCallback((q: string) => {
-    setFiltersState((p) => ({ ...p, search: q }));
+    setFiltersState((prev) => {
+      const next = { ...prev, search: q };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const setProjects = useCallback((p: string[]) => {
-    setFiltersState((prev) => ({ ...prev, projects: p }));
+    setFiltersState((prev) => {
+      const next = { ...prev, projects: p };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const setTags = useCallback((t: string[]) => {
-    setFiltersState((prev) => ({ ...prev, tags: t }));
+    setFiltersState((prev) => {
+      const next = { ...prev, tags: t };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const setStatuses = useCallback((s: Task["status"][]) => {
-    setFiltersState((prev) => ({ ...prev, statuses: s }));
+    setFiltersState((prev) => {
+      const next = { ...prev, statuses: s };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const setSort = useCallback((s: TaskFilters["sort"]) => {
-    setFiltersState((prev) => ({ ...prev, sort: s }));
+    setFiltersState((prev) => {
+      const next = { ...prev, sort: s };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const toggleProject = useCallback((p: string) => {
@@ -128,7 +142,9 @@ export function FilterProvider({ children }: { children: React.ReactNode }) {
       const next = prev.projects.includes(p)
         ? prev.projects.filter((x) => x !== p)
         : [...prev.projects, p];
-      return { ...prev, projects: next };
+      const updated = { ...prev, projects: next };
+      persistFilters(updated);
+      return updated;
     });
   }, []);
 
@@ -137,7 +153,9 @@ export function FilterProvider({ children }: { children: React.ReactNode }) {
       const next = prev.tags.includes(t)
         ? prev.tags.filter((x) => x !== t)
         : [...prev.tags, t];
-      return { ...prev, tags: next };
+      const updated = { ...prev, tags: next };
+      persistFilters(updated);
+      return updated;
     });
   }, []);
 
@@ -146,25 +164,44 @@ export function FilterProvider({ children }: { children: React.ReactNode }) {
       const next = prev.statuses.includes(s)
         ? prev.statuses.filter((x) => x !== s)
         : [...prev.statuses, s];
-      return { ...prev, statuses: next };
+      const updated = { ...prev, statuses: next };
+      persistFilters(updated);
+      return updated;
     });
   }, []);
 
   const setImportantOnly = useCallback((v: boolean) => {
-    setFiltersState((prev) => ({ ...prev, importantOnly: v }));
+    setFiltersState((prev) => {
+      const next = { ...prev, importantOnly: v };
+      persistFilters(next);
+      return next;
+    });
   }, []);
   const setUrgentOnly = useCallback((v: boolean) => {
-    setFiltersState((prev) => ({ ...prev, urgentOnly: v }));
+    setFiltersState((prev) => {
+      const next = { ...prev, urgentOnly: v };
+      persistFilters(next);
+      return next;
+    });
   }, []);
   const setOverdueOnly = useCallback((v: boolean) => {
-    setFiltersState((prev) => ({ ...prev, overdueOnly: v }));
+    setFiltersState((prev) => {
+      const next = { ...prev, overdueOnly: v };
+      persistFilters(next);
+      return next;
+    });
   }, []);
   const setDueSoonOnly = useCallback((v: boolean) => {
-    setFiltersState((prev) => ({ ...prev, dueSoonOnly: v }));
+    setFiltersState((prev) => {
+      const next = { ...prev, dueSoonOnly: v };
+      persistFilters(next);
+      return next;
+    });
   }, []);
 
   const resetFilters = useCallback(() => {
     setFiltersState(DEFAULT_FILTERS);
+    persistFilters(DEFAULT_FILTERS);
     setLastViewId(null);
     setLastViewIdState(null);
   }, []);
@@ -174,6 +211,7 @@ export function FilterProvider({ children }: { children: React.ReactNode }) {
     const view = views.find((v) => v.id === id);
     if (view) {
       setFiltersState(view.filters);
+      persistFilters(view.filters);
       setLastViewId(id);
       setLastViewIdState(id);
     }
@@ -194,6 +232,7 @@ export function FilterProvider({ children }: { children: React.ReactNode }) {
     setLastViewId(id);
     setLastViewIdState(id);
     setFiltersState(filters);
+    persistFilters(filters);
   }, [filters]);
 
   const deleteSavedView = useCallback((id: string) => {

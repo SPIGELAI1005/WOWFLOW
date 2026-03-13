@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import type { CoffeeTalkItem, CoffeeTalkTodoItem } from "@/lib/coffeeTalkTypes";
+import { WOWFLOW_BRAND } from "@/lib/brand";
 
 interface CoffeeTalkItemRowProps {
   item: CoffeeTalkItem | CoffeeTalkTodoItem;
@@ -76,9 +77,9 @@ export function CoffeeTalkItemRow({
           >
             {item.text}
           </span>
-          {showCreator && item.createdBy === "openclaw" && (
-            <span className="ctItemBadge ctItemBadge--openclaw" title="Suggested by OpenClaw">
-              OpenClaw
+          {showCreator && item.createdBy !== "user" && (
+            <span className="ctItemBadge ctItemBadge--openclaw" title={`Suggested by ${WOWFLOW_BRAND.assistantName}`}>
+              {WOWFLOW_BRAND.assistantName}
             </span>
           )}
           {showCreator && item.createdBy === "user" && (

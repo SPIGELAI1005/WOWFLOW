@@ -1,23 +1,18 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { formatCoffeeTalkDate, getTodayDateKey } from "@/lib/coffeeTalkTypes";
 import type { CoffeeTalkDay } from "@/lib/coffeeTalkTypes";
 import { generateDailySummary } from "@/lib/coffeeTalkAI";
+import { WOWFLOW_BRAND } from "@/lib/brand";
 
 const TITLE_VARIANTS = [
-  "COFFEE TALK",
-  "CO:FE(X)",
-  "COFFEE FEDERATION X",
-  "LOBSTER TALK",
-  "LOBSTER COFFEE",
-  "COFFEE CLAW",
-  "CLAW & COFFEE",
-  "PINCH OF WISDOM",
-  "BREW CREW",
-  "SHELL TALK",
-  "ESPRESSO EXPRESS",
-  "CLAW-FEE TIME",
+  "WOWFLOW",
+  "WOWFLOW COFFEE TALK",
+  "WOWFLOW DAILY BRIEFING",
+  "WOWFLOW IDEAS HUB",
+  "WOWFLOW OPERATIONS REVIEW",
+  "WOWFLOW SMART PLANNING",
 ];
 
 interface CoffeeTalkDayHeaderProps {
@@ -39,42 +34,32 @@ export function CoffeeTalkDayHeader({
   const [isTyping, setIsTyping] = useState(true);
   const isToday = selectedDate === getTodayDateKey();
 
-  // Typewriter effect
-  const typewriterEffect = useCallback(() => {
-    const currentTitle = TITLE_VARIANTS[titleIndex];
-    
-    if (isTyping) {
-      // Typing phase
-      if (displayText.length < currentTitle.length) {
-        const timeout = setTimeout(() => {
-          setDisplayText(currentTitle.slice(0, displayText.length + 1));
-        }, 80 + Math.random() * 40); // Slight randomness for natural feel
-        return () => clearTimeout(timeout);
-      } else {
-        // Done typing, pause then start erasing
-        const timeout = setTimeout(() => {
-          setIsTyping(false);
-        }, 2500); // Pause before erasing
-        return () => clearTimeout(timeout);
-      }
-    } else {
-      // Erasing phase
-      if (displayText.length > 0) {
-        const timeout = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1));
-        }, 40); // Erase faster
-        return () => clearTimeout(timeout);
-      } else {
-        // Done erasing, move to next title
-        setTitleIndex((prev) => (prev + 1) % TITLE_VARIANTS.length);
-        setIsTyping(true);
-      }
-    }
-  }, [displayText, titleIndex, isTyping]);
-
   useEffect(() => {
-    return typewriterEffect();
-  }, [typewriterEffect]);
+    const currentTitle = TITLE_VARIANTS[titleIndex];
+    if (isTyping && displayText.length < currentTitle.length) {
+      const timeout = setTimeout(() => {
+        setDisplayText(currentTitle.slice(0, displayText.length + 1));
+      }, 80 + Math.random() * 40);
+      return () => clearTimeout(timeout);
+    }
+    if (isTyping) {
+      const timeout = setTimeout(() => {
+        setIsTyping(false);
+      }, 2500);
+      return () => clearTimeout(timeout);
+    }
+    if (displayText.length > 0) {
+      const timeout = setTimeout(() => {
+        setDisplayText(displayText.slice(0, -1));
+      }, 40);
+      return () => clearTimeout(timeout);
+    }
+    const timeout = setTimeout(() => {
+      setTitleIndex((prev) => (prev + 1) % TITLE_VARIANTS.length);
+      setIsTyping(true);
+    }, 0);
+    return () => clearTimeout(timeout);
+  }, [displayText, isTyping, titleIndex]);
 
   useEffect(() => {
     let cancelled = false;
@@ -115,13 +100,6 @@ export function CoffeeTalkDayHeader({
 
   return (
     <header className="ctDayHeader">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/coffee-talk-logo.png"
-        alt=""
-        className="ctDayHeaderBgImage"
-        aria-hidden
-      />
       <div className="ctDayHeaderBgGradient" />
       <div className="ctDayHeaderContent">
         <div className="ctDayHeaderTop">
@@ -151,7 +129,7 @@ export function CoffeeTalkDayHeader({
               })()}
               <span className="ctTypewriterCursor">|</span>
             </h1>
-            <p className="ctDayHeaderSubtitle">Daily reflection with OpenClaw</p>
+            <p className="ctDayHeaderSubtitle">{WOWFLOW_BRAND.dailyReflectionLabel}</p>
           </div>
           <div className="ctDayHeaderActions">
             <button

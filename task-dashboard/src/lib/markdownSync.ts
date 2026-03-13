@@ -1,4 +1,5 @@
 import fs from "fs";
+import { randomUUID } from "crypto";
 import { TASKS_MD_PATH } from "./paths";
 import { statusToMdHeading, Task, TaskStatus } from "./types";
 
@@ -72,7 +73,7 @@ export function seedFromMarkdownIfStoreEmpty(tasks: Task[]): Task[] {
 
     for (const line of lines) {
       const checked = /^[-*]\s*\[[xX]\]/.test(line);
-      let rest = line.replace(/^[-*]\s*(\[[ xX]\]\s*)?/, "").trim();
+      const rest = line.replace(/^[-*]\s*(\[[ xX]\]\s*)?/, "").trim();
       if (!rest || rest === "-") continue;
       // Optional leading `id` in backticks for agent reference (e.g. `td-001` Title)
       const idMatch = rest.match(/^`([^`]+)`\s+(.*)$/);
@@ -96,8 +97,5 @@ export function seedFromMarkdownIfStoreEmpty(tasks: Task[]): Task[] {
 }
 
 function cryptoRandomId() {
-  // Node 18+ has crypto.randomUUID
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const crypto = require("crypto");
-  return crypto.randomUUID();
+  return randomUUID();
 }

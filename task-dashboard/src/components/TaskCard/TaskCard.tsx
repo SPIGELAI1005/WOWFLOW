@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { Task, TaskStatus, STATUSES, STATUS_LABEL } from "@/lib/types";
+import { Task, TaskStatus, STATUSES, STATUS_LABEL, GOVERNANCE_GATE_LABELS } from "@/lib/types";
 import {
   taskShortId,
   relativeTime,
@@ -14,6 +14,7 @@ import {
   startTomorrow,
 } from "@/lib/taskUtils";
 import { TaskHoverInfo } from "@/components/ui/TaskHoverInfo";
+import { getEvaluationScore } from "@/lib/governance";
 
 export type TaskCardView = "board" | "matrix" | "list";
 
@@ -54,28 +55,23 @@ export function TaskCard({ task, view, callbacks = {}, dragProps, quadrantOption
   const [dueMenuOpen, setDueMenuOpen] = useState(false);
   const [moveMenuOpen, setMoveMenuOpen] = useState(false);
   const [quadrantMenuOpen, setQuadrantMenuOpen] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const [tooltipRect, setTooltipRect] = useState<DOMRect | null>(null);
   const dueBtnRef = useRef<HTMLButtonElement>(null);
   const moveBtnRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const tooltipDelayRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (hovered) {
-      tooltipDelayRef.current = setTimeout(() => setShowTooltip(true), 250);
-    } else {
-      if (tooltipDelayRef.current) clearTimeout(tooltipDelayRef.current);
-      setShowTooltip(false);
-    }
     return () => {
       if (tooltipDelayRef.current) clearTimeout(tooltipDelayRef.current);
     };
-  }, [hovered]);
+  }, []);
 
   const shortId = taskShortId(task);
   const overdue = isOverdue(task);
   const isDone = task.status === "DONE";
+  const governance = task.governance;
 
   const c = callbacks;
   const canEdit = Boolean(
@@ -96,7 +92,7 @@ export function TaskCard({ task, view, callbacks = {}, dragProps, quadrantOption
     <>
       <TaskHoverInfo
         task={task}
-        anchorRef={cardRef}
+        anchorRect={tooltipRect}
         visible={showTooltip}
       />
       {(view === "board" || view === "matrix") && dragProps && (
@@ -129,6 +125,16 @@ export function TaskCard({ task, view, callbacks = {}, dragProps, quadrantOption
               </span>
             ))
           : null}
+        {governance ? (
+          <span className="taskCard-chip taskCard-chip--tag" title={GOVERNANCE_GATE_LABELS[governance.currentGate]}>
+            {governance.currentGate}
+          </span>
+        ) : null}
+        {governance ? (
+          <span className="taskCard-chip taskCard-chip--tag" title="Weighted governance evaluation">
+            Score {getEvaluationScore(governance.evaluation)}
+          </span>
+        ) : null}
         {task.important && (
           <span
             className="taskCard-priority taskCard-priority--important"
@@ -419,8 +425,16 @@ export function TaskCard({ task, view, callbacks = {}, dragProps, quadrantOption
       style={style}
       aria-describedby={dragProps?.isDragging ? undefined : `task-info-${task.id}`}
       data-status={task.status}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() => {
+        if (cardRef.current) setTooltipRect(cardRef.current.getBoundingClientRect());
+        if (tooltipDelayRef.current) clearTimeout(tooltipDelayRef.current);
+        tooltipDelayRef.current = setTimeout(() => setShowTooltip(true), 250);
+      }}
+      onMouseLeave={() => {
+        if (tooltipDelayRef.current) clearTimeout(tooltipDelayRef.current);
+        setShowTooltip(false);
+        setTooltipRect(null);
+      }}
     >
       {content}
     </div>

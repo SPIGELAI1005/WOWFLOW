@@ -8,7 +8,10 @@
     "dev:1005": "next dev -p 1005",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "audit:high": "npm audit --audit-level=high",
+    "ci:verify": "npm run lint && npm run typecheck && npm run build && npm run audit:high"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

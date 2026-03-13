@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { FilterProvider } from "@/context/FilterContext";
 import { AppShell } from "@/components/AppShell";
+import { WOWFLOW_BRAND } from "@/lib/brand";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -12,8 +13,8 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CO:FE(X) // OpenClaw Task Dashboard for George",
-  description: "Tasks board + Eisenhower matrix + Gantt chart",
+  title: WOWFLOW_BRAND.appName,
+  description: WOWFLOW_BRAND.appDescription,
 };
 
 export const viewport: Viewport = {

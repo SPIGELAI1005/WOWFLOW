@@ -241,7 +241,7 @@ export function reorderItemsInSection(
 // Create a new Coffee Talk item
 export function createCoffeeTalkItem(
   text: string,
-  createdBy: "user" | "openclaw" = "user",
+  createdBy: "user" | "wowflow-ai" | "openclaw" = "user",
   options?: {
     tags?: string[];
     relatedTaskId?: string;

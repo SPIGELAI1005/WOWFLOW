@@ -1,12 +1,15 @@
 import fs from "fs";
 import path from "path";
+import { WOWFLOW_BRAND } from "./brand";
 
-// NOTE: For local/dev this reads from your OpenClaw workspace.
+// NOTE: For local/dev this reads from your WOWFLOW workspace.
 // On Vercel (serverless) filesystem writes are not persistent.
 
 function resolveWorkspace(): string {
   // 1. Environment variable override
-  const env = process.env.OPENCLAW_WORKSPACE;
+  const env =
+    process.env[WOWFLOW_BRAND.workspaceEnvKey] ??
+    process.env[WOWFLOW_BRAND.legacyWorkspaceEnvKey];
   if (env) return path.resolve(env);
 
   // 2. Try process.cwd() (works locally and on Vercel with correct Root Directory)
@@ -35,7 +38,7 @@ function resolveWorkspace(): string {
   return cwd;
 }
 
-export const OPENCLAW_WORKSPACE = resolveWorkspace();
+export const WOWFLOW_WORKSPACE = resolveWorkspace();
 
-export const TASKS_MD_PATH = path.join(OPENCLAW_WORKSPACE, "TASKS.md");
-export const TASKS_JSON_PATH = path.join(OPENCLAW_WORKSPACE, "tasks.json");
+export const TASKS_MD_PATH = path.join(WOWFLOW_WORKSPACE, "TASKS.md");
+export const TASKS_JSON_PATH = path.join(WOWFLOW_WORKSPACE, "tasks.json");

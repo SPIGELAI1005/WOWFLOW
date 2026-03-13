@@ -1,6 +1,6 @@
 // Coffee Talk types - Daily reflection + planning hub
 
-export type CoffeeTalkCreator = "user" | "openclaw";
+export type CoffeeTalkCreator = "user" | "wowflow-ai" | "openclaw";
 
 export interface CoffeeTalkItem {
   id: string;

@@ -1,12 +1,14 @@
-# COFE Task Dashboard
+# WOWFLOW Governance Dashboard
 
-Next.js dashboard to visualize and reorganize tasks.
+Next.js governance dashboard to collect ideas, evaluate business value, run approval gates, and track delivery.
 
 ## Features
-- Board view (INBOX / NOW / NEXT / LATER)
+- Governance overview (`/governance`) for Gate1..Gate6 progress, scoring, and approval history
+- Board view (INBOX / NOW / NEXT / LATER / DONE / BACKLOG)
 - Eisenhower matrix
 - Simple Gantt view
 - Theme toggle (Auto / Light / Dark)
+- WOWFLOW branded split wordmark (`WOW` black/yellow, `FLOW` white/black)
 - **Syncs both**:
   - `tasks.json` (structured source of truth)
   - `TASKS.md` (human-readable mirror)
@@ -24,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000 (or the configured local port).
 
 ## Deploying on Vercel (fix 404 NOT_FOUND)
 

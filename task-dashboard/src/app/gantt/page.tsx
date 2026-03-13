@@ -21,7 +21,6 @@ import {
   getTimelineTicks,
   dateToPosition,
   startOfDay,
-  endOfDay,
   TICK_WIDTH_PX,
 } from "@/lib/ganttUtils";
 import { Task, TaskStore } from "@/lib/types";
@@ -38,14 +37,11 @@ interface GanttRowData {
 
 export default function GanttPage() {
   const [store, setStore] = useState<TaskStore | null>(null);
-  const [saving, setSaving] = useState(false);
   const [zoom, setZoom] = useState<GanttZoom>("week");
   const scrollRef = useRef<HTMLDivElement>(null);
   const storeRef = useRef<TaskStore | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
   const [clientHeight, setClientHeight] = useState(400);
-  const [clientWidth, setClientWidth] = useState(800);
 
   useEffect(() => {
     fetch("/api/tasks")
@@ -60,7 +56,7 @@ export default function GanttPage() {
       .catch(() => setStore({ version: 1, updatedAt: new Date().toISOString(), tasks: [] }));
   }, []);
 
-  const tasks = store?.tasks ?? [];
+  const tasks = useMemo(() => store?.tasks ?? [], [store]);
   const visibleTasks = useVisibleTasks(tasks);
   const { projects, tags } = useFilterOptions(tasks);
   const { resetFilters } = useFilter();
@@ -78,11 +74,6 @@ export default function GanttPage() {
     );
     return [...sortedWithDates, ...withoutDates];
   }, [visibleTasks]);
-
-  const itemsWithDates = useMemo(
-    () => rows.filter((r): r is GanttRowData & { item: GanttItem } => r.item !== null),
-    [rows]
-  );
 
   const range = useMemo(() => getFullYearRange(zoom), [zoom]);
 
@@ -116,7 +107,6 @@ export default function GanttPage() {
     const el = scrollRef.current;
     if (el) {
       setScrollTop(el.scrollTop);
-      setScrollLeft(el.scrollLeft);
     }
   }, []);
 
@@ -124,9 +114,8 @@ export default function GanttPage() {
     if (typeof window === "undefined" || !window.ResizeObserver) return null;
     return new ResizeObserver((entries) => {
       for (const e of entries) {
-        const { height, width } = e.contentRect;
+        const { height } = e.contentRect;
         setClientHeight(height);
-        setClientWidth(width);
       }
     });
   }, []);
@@ -136,28 +125,24 @@ export default function GanttPage() {
     if (!el || !resizeObserver) return;
     resizeObserver.observe(el);
     setClientHeight(el.clientHeight);
-    setClientWidth(el.clientWidth);
     return () => resizeObserver.disconnect();
   }, [resizeObserver]);
 
-  async function save(next: TaskStore) {
-    setSaving(true);
-    try {
-      const res = await fetch("/api/tasks", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(next),
-      });
-      if (!res.ok) throw new Error(await res.text());
-      setStore(await res.json());
-    } finally {
-      setSaving(false);
-    }
-  }
+  const save = useCallback(async (next: TaskStore) => {
+    const res = await fetch("/api/tasks", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    setStore(await res.json());
+  }, []);
 
-  storeRef.current = store;
+  useEffect(() => {
+    storeRef.current = store;
+  }, [store]);
 
-  function updateTask(updater: (t: Task) => Task) {
+  const updateTask = useCallback((updater: (t: Task) => Task) => {
     if (!store) return;
     const nextTasks = store.tasks.map((t) => {
       const next = updater(t);
@@ -166,30 +151,30 @@ export default function GanttPage() {
     const next = { ...store, tasks: nextTasks };
     setStore(next);
     save(next);
-  }
+  }, [save, store]);
 
   /** Update task in state only (for bar drag); save on drag end. */
-  function updateTaskLocal(updater: (t: Task) => Task) {
+  const updateTaskLocal = useCallback((updater: (t: Task) => Task) => {
     if (!store) return;
     const nextTasks = store.tasks.map((t) => {
       const next = updater(t);
       return next !== t ? { ...next, updatedAt: new Date().toISOString() } : t;
     });
     setStore({ ...store, tasks: nextTasks });
-  }
+  }, [store]);
 
   const handleUpdateDates = useCallback((taskId: string, startAt: string, dueAt: string) => {
     updateTaskLocal((t) =>
       t.id === taskId ? { ...t, startAt, dueAt, updatedAt: new Date().toISOString() } : t
     );
-  }, []);
+  }, [updateTaskLocal]);
 
   const handleBarDragEnd = useCallback(() => {
     setTimeout(() => {
       const current = storeRef.current;
       if (current) save(current);
     }, 0);
-  }, []);
+  }, [save]);
 
   const rowCallbacks = useMemo(
     () => ({
@@ -198,7 +183,7 @@ export default function GanttPage() {
       onSetDue: (id: string, dueAt: string | null) =>
         updateTask((t) => (t.id === id ? { ...t, dueAt: dueAt ?? undefined } : t)),
     }),
-    [store]
+    [updateTask]
   );
 
   if (!store) {

@@ -1,4 +1,4 @@
-// Coffee Talk AI - Mock adapter for OpenClaw suggestions
+// Coffee Talk AI - Mock adapter for WOWFLOW AI suggestions
 
 import type { Task } from "./types";
 import type {
@@ -112,7 +112,7 @@ export function suggestionToItem(suggestion: CoffeeTalkSuggestion): CoffeeTalkIt
   return {
     id: suggestion.id,
     text: suggestion.text,
-    createdBy: "openclaw",
+    createdBy: "wowflow-ai",
     createdAt: now,
     updatedAt: now,
   };

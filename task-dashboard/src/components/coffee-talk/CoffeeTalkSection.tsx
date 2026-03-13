@@ -14,6 +14,7 @@ import {
   type CoffeeTalkSuggestionContext,
 } from "@/lib/coffeeTalkAI";
 import type { Task } from "@/lib/types";
+import { WOWFLOW_BRAND } from "@/lib/brand";
 
 interface CoffeeTalkSectionProps {
   config: CoffeeTalkSectionConfig;
@@ -72,7 +73,7 @@ export function CoffeeTalkSection({
     [handleAddSubmit]
   );
 
-  const handleAskOpenClaw = useCallback(async () => {
+  const handleAskWowflow = useCallback(async () => {
     setIsLoadingSuggestions(true);
     setShowSuggestions(true);
     setSuggestions([]);
@@ -156,7 +157,7 @@ export function CoffeeTalkSection({
         {showSuggestions && (
           <div className="ctSuggestionsPanel">
             <div className="ctSuggestionsPanelHeader">
-              <span className="ctSuggestionsPanelTitle">OpenClaw Suggestions</span>
+              <span className="ctSuggestionsPanelTitle">{WOWFLOW_BRAND.assistantName} Suggestions</span>
               <button
                 type="button"
                 className="ctSuggestionsPanelClose"
@@ -202,11 +203,11 @@ export function CoffeeTalkSection({
         <button
           type="button"
           className="ctAskBtn"
-          onClick={handleAskOpenClaw}
+          onClick={handleAskWowflow}
           disabled={isLoadingSuggestions}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Ask OpenClaw
+          Ask {WOWFLOW_BRAND.assistantName}
         </button>
       </footer>
     </section>

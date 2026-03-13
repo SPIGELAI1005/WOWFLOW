@@ -11,7 +11,6 @@ import {
   coffeeTalkMarkdownFilesExist,
 } from "@/lib/coffeeTalkMarkdownSync";
 import type { CoffeeTalkDay } from "@/lib/coffeeTalkTypes";
-import { getTodayDateKey } from "@/lib/coffeeTalkTypes";
 
 // GET /api/coffee-talk?date=yyyy-mm-dd or GET /api/coffee-talk (all days)
 export async function GET(request: NextRequest) {

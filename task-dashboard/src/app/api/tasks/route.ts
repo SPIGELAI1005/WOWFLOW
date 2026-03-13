@@ -3,6 +3,101 @@ import { readStore, writeStore, normalizeOrders } from "@/lib/store";
 import { seedFromMarkdownIfStoreEmpty, writeTasksToMarkdown } from "@/lib/markdownSync";
 import { fetchSupabaseTasks, saveSupabaseTasks } from "@/lib/supabase";
 import { TaskStore } from "@/lib/types";
+import { createDefaultGovernanceLifecycle, withGovernance, canAdvanceGate, shouldBlockByDecision } from "@/lib/governance";
+import { z } from "zod";
+
+const gateSchema = z.enum(["GATE_1", "GATE_2", "GATE_3", "GATE_4", "GATE_5", "GATE_6"]);
+const decisionSchema = z.enum(["PROCEED", "HOLD", "REFINE", "REJECT", "ESCALATE"]);
+
+const approvalSchema = z.object({
+  id: z.string().min(3),
+  gate: gateSchema,
+  decision: decisionSchema,
+  approverRole: z.string().min(2),
+  approverName: z.string().min(2),
+  rationale: z.string().min(3),
+  createdAt: z.string().datetime(),
+});
+
+const evaluationSchema = z.object({
+  strategicFit: z.number().int().min(1).max(5),
+  replacementValue: z.number().int().min(1).max(5),
+  businessCaseImpact: z.number().int().min(1).max(5),
+  dataComplianceReadiness: z.number().int().min(1).max(5),
+  operationalViability: z.number().int().min(1).max(5),
+});
+
+const evidenceSchema = z.object({
+  ownerNominated: z.boolean(),
+  architectureFitConfirmed: z.boolean(),
+  dataClassificationCompleted: z.boolean(),
+  legalSecurityReviewed: z.boolean(),
+  testEvidenceReady: z.boolean(),
+  supportModelDefined: z.boolean(),
+});
+
+const governanceSchema = z.object({
+  businessCapability: z.string().optional(),
+  epic: z.string().optional(),
+  feature: z.string().optional(),
+  userStory: z.string().optional(),
+  painPoint: z.string().optional(),
+  replacementTarget: z.string().optional(),
+  expectedImpact: z.string().optional(),
+  targetUsers: z.string().optional(),
+  locations: z.string().optional(),
+  riskLevel: z.enum(["LOW", "MEDIUM", "HIGH", "CRITICAL"]),
+  currentGate: gateSchema,
+  evaluation: evaluationSchema,
+  evidence: evidenceSchema,
+  approvals: z.array(approvalSchema),
+  gateUpdatedAt: z.string().datetime(),
+});
+
+const taskSchema = z.object({
+  id: z.string().min(3),
+  title: z.string().min(1),
+  notes: z.string().optional(),
+  status: z.enum(["BACKLOG", "INBOX", "NOW", "NEXT", "LATER", "DONE"]),
+  order: z.number().int().min(0),
+  important: z.boolean(),
+  urgent: z.boolean(),
+  startAt: z.string().optional(),
+  dueAt: z.string().optional(),
+  project: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  governance: governanceSchema.optional(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+});
+
+const taskStoreSchema = z.object({
+  version: z.literal(1),
+  updatedAt: z.string().datetime(),
+  tasks: z.array(taskSchema),
+});
+
+function normalizeStore(store: TaskStore): TaskStore {
+  return {
+    ...store,
+    tasks: store.tasks.map((task) => withGovernance(task)),
+  };
+}
+
+function assertGovernanceRules(store: TaskStore): string | null {
+  for (const task of store.tasks) {
+    const governance = task.governance ?? createDefaultGovernanceLifecycle();
+    const latestDecision = governance.approvals[governance.approvals.length - 1]?.decision;
+    if (latestDecision && shouldBlockByDecision(latestDecision) && task.status !== "BACKLOG")
+      return `Task ${task.id} has a blocking governance decision and must stay in BACKLOG`;
+    if (governance.currentGate !== "GATE_6" && !canAdvanceGate(governance)) {
+      const incompleteButInExecution = task.status === "NOW" || task.status === "NEXT" || task.status === "DONE";
+      if (incompleteButInExecution)
+        return `Task ${task.id} cannot enter execution statuses before mandatory gate evidence is complete`;
+    }
+  }
+  return null;
+}
 
 function isGithubMode() {
   // Option A: Vercel reads tasks from a GitHub raw URL (read-only)
@@ -39,7 +134,7 @@ export async function GET() {
   try {
     // Option A: GitHub mode (read-only)
     if (isGithubMode()) {
-      const store = await fetchGithubStore();
+      const store = normalizeStore(await fetchGithubStore());
       return NextResponse.json(store);
     }
 
@@ -51,11 +146,11 @@ export async function GET() {
         updatedAt: new Date().toISOString(),
         tasks,
       };
-      return NextResponse.json(store);
+      return NextResponse.json(normalizeStore(store));
     }
 
     // Default: File-based storage (local development)
-    const store = readStore();
+    const store = normalizeStore(readStore());
     const seeded = seedFromMarkdownIfStoreEmpty(store.tasks);
     if (seeded.length && store.tasks.length === 0) {
       store.tasks = seeded;
@@ -86,11 +181,12 @@ export async function PUT(req: Request) {
   }
 
   const incoming = (await req.json()) as TaskStore;
-  if (!incoming || incoming.version !== 1 || !Array.isArray(incoming.tasks)) {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+  const parsed = taskStoreSchema.safeParse(incoming);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid payload", details: parsed.error.issues }, { status: 400 });
   }
 
-  const normalizedTasks = normalizeOrders(incoming.tasks).map((t) => ({
+  const normalizedTasks = normalizeOrders(parsed.data.tasks.map((task) => withGovernance(task))).map((t) => ({
     ...t,
     updatedAt: new Date().toISOString(),
   }));
@@ -100,6 +196,11 @@ export async function PUT(req: Request) {
     updatedAt: new Date().toISOString(),
     tasks: normalizedTasks,
   };
+
+  const governanceViolation = assertGovernanceRules(store);
+  if (governanceViolation) {
+    return NextResponse.json({ error: governanceViolation }, { status: 400 });
+  }
 
   // Option B: Supabase mode (full CRUD)
   if (isSupabaseMode()) {

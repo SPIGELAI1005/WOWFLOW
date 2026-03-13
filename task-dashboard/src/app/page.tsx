@@ -23,11 +23,11 @@ import { TaskCard, type TaskCardCallbacks } from "@/components/TaskCard";
 import { EmptyColumn } from "@/components/ui/EmptyColumn";
 import { NewTaskForm, type NewTaskPayload } from "@/components/ui/NewTaskForm";
 import { TaskModal } from "@/components/ui/TaskModal";
-import { TaskHoverInfo } from "@/components/ui/TaskHoverInfo";
 import { TaskSkeleton } from "@/components/ui/TaskSkeleton";
 import { useFilter, useVisibleTasks, useFilterOptions } from "@/context/FilterContext";
 import { taskShortId } from "@/lib/taskUtils";
 import { STATUS_LABEL, STATUSES, Task, TaskStatus, TaskStore } from "@/lib/types";
+import { createDefaultGovernanceLifecycle } from "@/lib/governance";
 
 function sortByOrder(tasks: Task[]) {
   return [...tasks].sort((a, b) => a.order - b.order);
@@ -35,7 +35,6 @@ function sortByOrder(tasks: Task[]) {
 
 export default function HomePage() {
   const [store, setStore] = useState<TaskStore | null>(null);
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const sensors = useSensors(
@@ -65,7 +64,7 @@ export default function HomePage() {
       .catch((e) => setError(String(e.message || e)));
   }, []);
 
-  const tasks = store?.tasks ?? [];
+  const tasks = useMemo(() => store?.tasks ?? [], [store]);
   const visibleTasks = useVisibleTasks(tasks);
 
   const editTask = useMemo(() => {
@@ -92,7 +91,6 @@ export default function HomePage() {
     filters.projects.length === 0 && filters.tags.length === 0;
 
   async function save(next: TaskStore) {
-    setSaving(true);
     setError(null);
     try {
       const res = await fetch("/api/tasks", {
@@ -105,8 +103,6 @@ export default function HomePage() {
       setStore(saved);
     } catch (e) {
       setError(String(e));
-    } finally {
-      setSaving(false);
     }
   }
 
@@ -129,6 +125,7 @@ export default function HomePage() {
       urgent: payload.urgent,
       project:
         filters.projects.length === 1 ? filters.projects[0] : undefined,
+      governance: createDefaultGovernanceLifecycle(),
       createdAt: now,
       updatedAt: now,
     };

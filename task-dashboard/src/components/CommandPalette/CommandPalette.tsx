@@ -13,8 +13,11 @@ import type { Task, TaskStatus, TaskStore } from "@/lib/types";
 import { STATUS_LABEL, STATUSES } from "@/lib/types";
 import { taskShortId } from "@/lib/taskUtils";
 import { dueToday, dueTomorrow, dueNextWeek } from "@/lib/taskUtils";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
+import { createDefaultGovernanceLifecycle } from "@/lib/governance";
 
-const THEME_STORAGE_KEY = "cofe-theme";
+const THEME_STORAGE_KEY = "wowflow-theme";
+const LEGACY_THEME_STORAGE_KEYS = ["cofe-theme"];
 type Theme = "light" | "dark" | "system";
 
 export interface CommandPaletteProps {
@@ -34,15 +37,18 @@ function applyTheme(theme: Theme) {
 }
 
 function cycleTheme(): Theme {
-  const current = (typeof window !== "undefined" ? localStorage.getItem(THEME_STORAGE_KEY) : null) as Theme | null;
+  const current = (typeof window !== "undefined"
+    ? getStorageItem([THEME_STORAGE_KEY, ...LEGACY_THEME_STORAGE_KEYS])
+    : null) as Theme | null;
   const theme = current ?? "system";
   const next: Theme = theme === "system" ? "light" : theme === "light" ? "dark" : "system";
-  localStorage.setItem(THEME_STORAGE_KEY, next);
+  setStorageItem(THEME_STORAGE_KEY, next, LEGACY_THEME_STORAGE_KEYS);
   applyTheme(next);
   return next;
 }
 
 const VIEWS = [
+  { href: "/governance", label: "Governance Overview" },
   { href: "/", label: "Kanban List" },
   { href: "/matrix", label: "Eisenhower Matrix" },
   { href: "/gantt", label: "Gantt Chart" },
@@ -97,7 +103,6 @@ export function CommandPalette({
   const [createMode, setCreateMode] = useState(false);
   const internalInputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const inputRef = externalInputRef ?? internalInputRef;
 
   const router = useRouter();
   const { savedViews, applySavedView } = useFilter();
@@ -114,7 +119,6 @@ export function CommandPalette({
 
   useEffect(() => {
     if (open) {
-      setCreateMode(false);
       fetch("/api/tasks")
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
@@ -126,7 +130,12 @@ export function CommandPalette({
   }, [open]);
 
   useEffect(() => {
-    if (open) (externalInputRef?.current ?? internalInputRef.current)?.focus();
+    if (open) {
+      const timer = window.setTimeout(() => {
+        (externalInputRef?.current ?? internalInputRef.current)?.focus();
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
   }, [open, externalInputRef]);
 
   const mainItems = useMemo((): ListItem[] => {
@@ -180,9 +189,10 @@ export function CommandPalette({
     [displayedItems]
   );
 
-  useEffect(() => {
-    setSelectedIndex((i) => Math.min(Math.max(0, i), Math.max(0, selectables.length - 1)));
-  }, [selectables.length]);
+  const clampedSelectedIndex = Math.min(
+    Math.max(0, selectedIndex),
+    Math.max(0, selectables.length - 1)
+  );
 
   const runAction = useCallback(
     (item: ListItem) => {
@@ -279,6 +289,7 @@ export function CommandPalette({
             order: (store?.tasks?.length ?? 0),
             important: false,
             urgent: false,
+            governance: createDefaultGovernanceLifecycle(),
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
           };
@@ -310,14 +321,14 @@ export function CommandPalette({
         return;
       }
       if (e.key === "Enter") {
-        const item = selectables[selectedIndex];
+        const item = selectables[clampedSelectedIndex];
         if (item) {
           e.preventDefault();
           runAction(item);
         }
       }
     },
-    [createMode, createTitle, store, mode, selectables, selectedIndex, runAction, close, router]
+    [createMode, createTitle, store, mode, selectables, clampedSelectedIndex, runAction, close, router, setQuery]
   );
 
   useEffect(() => {
@@ -325,7 +336,7 @@ export function CommandPalette({
     if (!el) return;
     const selected = el.querySelector("[data-selected]");
     selected?.scrollIntoView({ block: "nearest" });
-  }, [selectedIndex, displayedItems]);
+  }, [clampedSelectedIndex, displayedItems]);
 
   useEffect(() => {
     if (!registerKeyHandler) return;
@@ -390,7 +401,7 @@ export function CommandPalette({
                 selectables.map((item, i) => {
                   if (item.type === "separator") return null;
                   const id = `cmd-${i}`;
-                  const selected = i === selectedIndex;
+                  const selected = i === clampedSelectedIndex;
                   return (
                     <div
                       key={item.type === "task" ? item.task.id : item.id}

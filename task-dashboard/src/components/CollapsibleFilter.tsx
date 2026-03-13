@@ -1,8 +1,10 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useState } from "react";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
 
-const STORAGE_KEY = "cofe-filter-panel-open";
+const STORAGE_KEY = "wowflow-filter-panel-open";
+const LEGACY_STORAGE_KEYS = ["cofe-filter-panel-open"];
 
 interface CollapsibleFilterProps {
   children: ReactNode;
@@ -15,17 +17,15 @@ export function CollapsibleFilter({
   label = "Filter",
   title = "Search & filters",
 }: CollapsibleFilterProps) {
-  const [isOpen, setIsOpen] = useState(true);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved !== null) setIsOpen(saved === "true");
-  }, []);
+  const [isOpen, setIsOpen] = useState(() => {
+    const saved = getStorageItem([STORAGE_KEY, ...LEGACY_STORAGE_KEYS]);
+    return saved !== null ? saved === "true" : true;
+  });
 
   function toggle() {
     const next = !isOpen;
     setIsOpen(next);
-    localStorage.setItem(STORAGE_KEY, String(next));
+    setStorageItem(STORAGE_KEY, String(next), LEGACY_STORAGE_KEYS);
   }
 
   return (

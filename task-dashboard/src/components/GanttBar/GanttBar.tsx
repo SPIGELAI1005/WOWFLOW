@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { GanttItem } from "@/lib/ganttUtils";
 import {
   dateToPosition,
-  positionToDate,
   formatDateForTooltip,
   formatDurationDays,
   startOfDay,

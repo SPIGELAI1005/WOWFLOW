@@ -28,10 +28,8 @@ import type { Task, TaskStore } from "@/lib/types";
 
 export default function CoffeeTalkPage() {
   const [selectedDate, setSelectedDate] = useState(getTodayDateKey());
-  const [day, setDay] = useState<CoffeeTalkDay | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [archiveOpen, setArchiveOpen] = useState(false);
-  const [archivePreviews, setArchivePreviews] = useState<CoffeeTalkDayPreview[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   // Fetch tasks on mount
@@ -45,33 +43,22 @@ export default function CoffeeTalkPage() {
         }
       } catch {
         console.error("Failed to load tasks");
+      } finally {
+        setIsLoading(false);
       }
     }
     loadTasks();
   }, []);
 
-  // Load day when date changes or tasks load
-  useEffect(() => {
-    setIsLoading(true);
+  const day = useMemo(() => {
     const isToday = selectedDate === getTodayDateKey();
-
     if (isToday) {
-      // Get or create today's day with task bootstrap
-      const todayDay = getOrCreateToday(tasks);
-      setDay(todayDay);
-    } else {
-      // Load existing day from archive
-      const existingDay = getCoffeeTalkDay(selectedDate);
-      setDay(existingDay);
+      return getOrCreateToday(tasks);
     }
-
-    setIsLoading(false);
+    return getCoffeeTalkDay(selectedDate);
   }, [selectedDate, tasks]);
 
-  // Update archive previews
-  useEffect(() => {
-    setArchivePreviews(getCoffeeTalkArchivePreviews());
-  }, [day]);
+  const archivePreviews: CoffeeTalkDayPreview[] = useMemo(() => getCoffeeTalkArchivePreviews(), []);
 
   // Extract unique projects from tasks
   const projects = useMemo(() => {
@@ -100,7 +87,6 @@ export default function CoffeeTalkPage() {
     (section: CoffeeTalkSectionKey, item: CoffeeTalkItem) => {
       const updated = addItemToSection(selectedDate, section, item);
       if (updated) {
-        setDay(updated);
         syncToSupabase(updated);
       }
     },
@@ -111,7 +97,6 @@ export default function CoffeeTalkPage() {
     (section: CoffeeTalkSectionKey, id: string, updates: Partial<CoffeeTalkItem>) => {
       const updated = updateItemInSection(selectedDate, section, id, updates);
       if (updated) {
-        setDay(updated);
         syncToSupabase(updated);
       }
     },
@@ -122,7 +107,6 @@ export default function CoffeeTalkPage() {
     (section: CoffeeTalkSectionKey, id: string) => {
       const updated = removeItemFromSection(selectedDate, section, id);
       if (updated) {
-        setDay(updated);
         syncToSupabase(updated);
       }
     },
@@ -139,7 +123,6 @@ export default function CoffeeTalkPage() {
   }, []);
 
   const handleOpenArchive = useCallback(() => {
-    setArchivePreviews(getCoffeeTalkArchivePreviews());
     setArchiveOpen(true);
   }, []);
 

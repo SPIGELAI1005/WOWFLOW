@@ -1,12 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
 
-const STORAGE_KEY = "cofe-nav-sidebar-open";
+const STORAGE_KEY = "wowflow-nav-sidebar-open";
+const LEGACY_STORAGE_KEYS = ["cofe-nav-sidebar-open"];
 
 const NAV_LINKS = [
+  { href: "/governance", label: "Governance Overview", letter: "W" },
   { href: "/", label: "Kanban List", letter: "K" },
   { href: "/matrix", label: "Eisenhower Matrix", letter: "M" },
   { href: "/gantt", label: "Gantt Chart", letter: "G" },
@@ -14,18 +17,16 @@ const NAV_LINKS = [
 
 export function CollapsibleNavSidebar() {
   const path = usePathname();
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => {
+    const saved = getStorageItem([STORAGE_KEY, ...LEGACY_STORAGE_KEYS]);
+    return saved !== null ? saved === "true" : true;
+  });
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved !== null) setOpen(saved === "true");
-  }, []);
 
   const toggle = useCallback(() => {
     setOpen((v) => {
       const next = !v;
-      localStorage.setItem(STORAGE_KEY, String(next));
+      setStorageItem(STORAGE_KEY, String(next), LEGACY_STORAGE_KEYS);
       return next;
     });
   }, []);

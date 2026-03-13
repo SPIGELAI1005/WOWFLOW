@@ -5,16 +5,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { CommandPalette } from "@/components/CommandPalette";
+import { BrandWordmark } from "@/components/BrandWordmark";
+import { WOWFLOW_BRAND } from "@/lib/brand";
 
 const PAGE_SUBTITLES: Record<string, string> = {
   "/": "Kanban List · Drag to reorder",
   "/matrix": "Eisenhower Matrix · Important vs Urgent",
   "/gantt": "Gantt Chart · Tasks with start and due dates",
-  "/coffee-talk": "Daily reflection with OpenClaw",
+  "/coffee-talk": WOWFLOW_BRAND.dailyReflectionLabel,
+  "/governance": "Ideas, evaluation, approval gates, and delivery status",
 };
 
 const NAV_LINKS = [
   { href: "/coffee-talk", label: "Coffee Talk", short: "CT" },
+  { href: "/governance", label: "Governance", short: "GW" },
   { href: "/", label: "Kanban List", short: "KL" },
   { href: "/matrix", label: "Eisenhower Matrix", short: "EM" },
   { href: "/gantt", label: "Gantt Chart", short: "GC" },
@@ -61,17 +65,18 @@ export function Navbar() {
 
   // Close mobile menu on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    const timer = window.setTimeout(() => setMobileMenuOpen(false), 0);
+    return () => window.clearTimeout(timer);
   }, [path]);
 
   return (
     <header className={`navbar navbarMinimal ${mobileMenuOpen ? "navbarMobileOpen" : ""}`}>
       <div className="navbarInner navbarMinimalInner">
         <Link href="/" className="navbarBrand" aria-label="Home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="navbarLogo" src="/logo.jpg" alt="" />
           <div className="navbarTitles">
-            <span className="navbarAppName">CO:FE(X) // OpenClaw Task Dashboard for George</span>
+            <span className="navbarAppName">
+              <BrandWordmark compact />
+            </span>
             <span className="navbarSubtitle">{subtitle}</span>
           </div>
         </Link>
@@ -88,7 +93,6 @@ export function Navbar() {
             }}
             placeholder="Search or run a command…"
             aria-label="Search or run a command"
-            aria-expanded={open}
             aria-controls="command-palette-list"
           />
           <CommandPalette

@@ -125,7 +125,6 @@ function MatrixQuadrant({
 
 export default function MatrixPage() {
   const [store, setStore] = useState<TaskStore | null>(null);
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
   const [expandedQuad, setExpandedQuad] = useState<Quad | null>(null);
@@ -162,7 +161,6 @@ export default function MatrixPage() {
   const quadrantOptions = useMemo(() => getQuadrantOptions(), []);
 
   async function save(next: TaskStore) {
-    setSaving(true);
     setError(null);
     try {
       const res = await fetch("/api/tasks", {
@@ -174,8 +172,6 @@ export default function MatrixPage() {
       setStore(await res.json());
     } catch (e) {
       setError(String(e));
-    } finally {
-      setSaving(false);
     }
   }
 

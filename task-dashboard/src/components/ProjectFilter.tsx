@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
 
 export type ProjectFilterValue = "ALL" | string;
 
-const STORAGE_KEY = "cofe-project-filter";
+const STORAGE_KEY = "wowflow-project-filter";
+const LEGACY_STORAGE_KEYS = ["cofe-project-filter"];
 
 export function useProjectFilter(): [ProjectFilterValue, (v: ProjectFilterValue) => void] {
-  const [value, setValue] = useState<ProjectFilterValue>("ALL");
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) setValue(saved);
-  }, []);
+  const [value, setValue] = useState<ProjectFilterValue>(() => {
+    return getStorageItem([STORAGE_KEY, ...LEGACY_STORAGE_KEYS]) ?? "ALL";
+  });
 
   const setAndPersist = (v: ProjectFilterValue) => {
     setValue(v);
-    localStorage.setItem(STORAGE_KEY, v);
+    setStorageItem(STORAGE_KEY, v, LEGACY_STORAGE_KEYS);
   };
 
   return [value, setAndPersist];

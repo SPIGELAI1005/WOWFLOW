@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getStorageItem, setStorageItem } from "@/lib/storage";
 
 type Theme = "light" | "dark" | "system";
 
-const STORAGE_KEY = "cofe-theme";
+const STORAGE_KEY = "wowflow-theme";
+const LEGACY_STORAGE_KEYS = ["cofe-theme"];
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
@@ -16,18 +18,19 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
+  const [theme, setTheme] = useState<Theme>(() => {
+    return (getStorageItem([STORAGE_KEY, ...LEGACY_STORAGE_KEYS]) as Theme | null) ?? "system";
+  });
 
   useEffect(() => {
-    const saved = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "system";
-    setTheme(saved);
-    applyTheme(saved);
-  }, []);
+    setStorageItem(STORAGE_KEY, theme, LEGACY_STORAGE_KEYS);
+    applyTheme(theme);
+  }, [theme]);
 
   function cycle() {
     const next: Theme = theme === "system" ? "light" : theme === "light" ? "dark" : "system";
     setTheme(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    setStorageItem(STORAGE_KEY, next, LEGACY_STORAGE_KEYS);
     applyTheme(next);
   }
 
